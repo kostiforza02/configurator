@@ -503,8 +503,22 @@ function readyTip(){
     say: (s.rush.test(last.text) ? s.sorry : "") + (introduced ? "" : s.intro) + s.fact(n > 1 ? n : 0, noSite) + s.reason + (noSite ? s.askNoSite : s.ask) };
 }
 
+// After the closing line a polite answer ends the call; a real question still gets an answer.
+const CLOSING = /до два дни|приятен ден|хубав ден|извинете за безпокойството|couple of days|thanks for your time|sorry to have bothered/i;
+const POLITE = new Set("да добре става ок окей супер мерси благодаря благодарим ви ти и аз на вас теб също приятен хубав лек ден вечер всичко хубаво добро чао довиждане дочуване разбрахме се чакам ще го погледна прегледам yes yeah ok okay sure fine great lovely perfect thanks thank you too and cheers bye goodbye have a good nice day speak soon will do that's".split(" "));
+function callEnded(){
+  const last = turns.at(-1);
+  if (last.who !== "cl" || !(CLOSING.test(tips.at(-1) || "") || moves.at(-1) === "none")) return false;
+  return !last.text.includes("?") && last.text.toLowerCase().replace(/’/g, "'").replace(/[^\p{L}' ]/gu, " ").split(/\s+/).filter(Boolean).every(w => POLITE.has(w));
+}
+
 async function getTip(simpler = false){
   if (tipBusy || !turns.length) return;
+  if (simpler !== true && callEnded()) {
+    showTip({ stage: "close", objection: "", method: "", say: "Край на разговора", why: "Пожелай приятен ден и натисни „Край на разговора“." });
+    renderHistory(true); $("simplerBtn").disabled = true;
+    return;
+  }
   const ready = simpler === true ? null : readyTip();
   if (ready?.keep) return;
   if (ready) {
