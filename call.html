@@ -180,6 +180,8 @@ Free: “We build it for free because we want you to see how we work. You only p
       fact: (n, noSite) => n && noSite ? `I saw you've got ${n} reviews but no website. ` : noSite ? "I saw you don't have a website. " : n ? `I saw you've got ${n} reviews. ` : ""
     },
     contract: "",
+    offer: "That's why I'm calling. We build you a site, and the build is free. If you'd like us to look after it, that's £50 a month. If not, you host it yourself. Shall I send the contract over for you to read?",
+    offerNew: "That's why I'm calling. We build you a new site where someone who's never heard of you can see straight away what you offer and how to get in touch. The build is free. If you'd like us to look after it, that's £50 a month. If not, you host it yourself. Shall I send the contract over for you to read?",
     opener: "Hi, is that [Name]? It's Konstantin from Stratford Digital. We haven't spoken before, so this is a cold call, I'm afraid. {seen}Could I take thirty seconds to explain, and then you can tell me if it's any use?",
     kb: `Company: Stratford Digital (stratford.digital), small team based in the EU, works with registered UK businesses (Ltd, LLP, PLC).
 Main offer: we build the website for FREE (up to 5 pages, mobile-first, services, photos, reviews, contact form, basic SEO).
@@ -239,79 +241,80 @@ SALES REP: There isn't one. We earn from the £50 a month if you choose it. If y
   poveche: {
     lang: "bg", out: "Bulgarian",
     banned: "„Разбирам напълно“, „Чудесен въпрос“, „Абсолютно“",
-    tone: "Always address the client with „Вие“, even if they say „ти“. Never mix the two.",
-    examples: `Хостинг: „Сайтът трябва да стои някъде в интернет, като магазин, който се наема. Хостингът е този наем.“
-Поддръжка: „Ние се грижим сайтът да работи, да е защитен, и ако искате да смените цена или снимка, ние го правим.“
-Да го поддържаш сам: „Взимате си сайта и си плащате хостинга при когото искате. На нас не ни дължите нищо.“
-Безплатно: „Правим го без пари, защото искаме да видите как работим. Плащате само ако искате ние да се грижим за него.“`,
+    tone: "Always address the client with „Вие“, even if they say „ти“. Never mix the two. Talk like a Bulgarian small-business person on the phone: simple everyday words, the way people really speak. Never translate English phrases. Avoid „звучи, сякаш“, „благодаря, че ми казахте“, „в момента“, „местни бизнеси“, „изработката е безплатна“. Do not guess the client's gender: avoid „прав сте“, „сигурен ли сте“.",
+    examples: `Хостинг: „Сайтът трябва да стои някъде в интернет, все едно наемате магазин. Хостингът е наемът.“
+Поддръжка: „Гледаме сайтът да си работи и ако искате да смените цена или снимка, ние го оправяме.“
+Да го поддържа сам: „Взимате си сайта и си плащате хостинга, при когото решите. На нас не ни дължите нищо.“
+Без пари за изработката: „Още набираме клиенти и ни трябват готови сайтове, които да показваме. Затова не взимаме пари за изработката.“`,
     disclose: "Кажи в началото: „Само да кажа, че ползвам програма, която записва бележки от разговора.“",
     rep: "Константин",
-    seen: "Разгледах профила Ви в Google и затова се обаждам. ",
+    seen: "Попаднах на Вас в Google. ",
     start: {
       allow: "ало alo здравейте здрасти добър ден да ами добре слушам слушаме слушам ви те кажете кажи кажа казвай казвайте казвам казах може разбира се ок окей давай давайте айде хайде аз съм за какво става въпрос дума е по какъв повод искате предлагате има колко пъти ти ми нали вече моля имате половин минута заповядайте",
       go: /(^|[^а-я])(да|добре|слушам|слушаме|кажете|кажи|казвай|казвайте|може|ок|окей|давай|давайте|айде|хайде|заповядайте|какво|повод)(?![а-я])/i,
       topic: /какво|повод/i,
       rush: /колко пъти|казах|казвам/i,
-      intro: "Константин съм, от Poveche Digital. ", sorry: "Прав сте, по същество. ",
-      reason: "Правим сайтове на местни бизнеси и изработката е безплатна. ",
-      ask: "Когато някой Ви потърси в Google, какво намира в момента?", askNoSite: "Новите клиенти как идват при Вас сега?",
-      fact: (n, noSite) => n && noSite ? `Видях, че имате ${n} отзива, а нямате сайт. ` : noSite ? "Видях, че нямате сайт. " : n ? `Видях, че имате ${n} отзива. ` : ""
+      intro: "Константин се казвам, от Poveche Digital. ", sorry: "Имате право, казвам направо. ",
+      reason: "Правим сайтове за фирми като Вашата и за изработката не взимаме пари. ",
+      ask: "Как Ви намират новите клиенти?", askNoSite: "Как Ви намират новите клиенти?",
+      fact: (n, noSite) => n && noSite ? `Гледам, имате ${n} отзива в Google, а сайт не открих. ` : noSite ? "Погледнах Ви в Google и сайт не открих. " : n ? `Гледам, имате ${n} отзива в Google. ` : ""
     },
     contract: "",
-    opener: "Здравейте, [Име]? Казвам се Константин, от Poveche Digital. Не се познаваме, звъня Ви за първи път. {seen}Може ли половин минута да Ви кажа защо, пък Вие решавате дали има смисъл?",
+    opener: "Здравейте, [Име]? Константин се казвам, звъня Ви от Poveche Digital. Не се познаваме. {seen}Имате ли една минутка да Ви кажа защо Ви търся?",
+    // Fixed offers: the code adds them itself after two questions, so the price and the ask are never left out.
+    offer: "Затова Ви звъня. Правим Ви сайт и за изработката не плащате нищо. Ако искате ние да го поддържаме, е 60 евро на месец. Ако не, си го поддържате сами. Да Ви пратя ли договора, да го погледнете?",
+    offerNew: "Затова Ви звъня. Правим Ви нов сайт, на който и човек, който чува за Вас за пръв път, веднага да види какво предлагате и как да се свърже с Вас. За изработката не плащате нищо. Ако искате ние да го поддържаме, е 60 евро на месец. Ако не, си го поддържате сами. Да Ви пратя ли договора, да го погледнете?",
     kb: `Компания: Повече Дигитъл (poveche.digital), българската версия на Stratford Digital.
 Основно предложение: изработката на сайта е БЕЗПЛАТНА (до 5 страници, за телефон и компютър, услуги, снимки, отзиви, форма за контакт, основно SEO).
 След изработката клиентът избира: поддържа го сам и не ни дължи нищо, ИЛИ ние го хостваме и поддържаме за 60 евро на месец (хостинг, сигурност, архиви, дребни промени, без обвързване). Сайтът и домейнът винаги са негови.
 Защо е безплатно: събираме клиенти и примери. Печелим от поддръжката, ако я избере.
 Процес: НЯМА срещи. Пращаме договора по имейл, клиентът го чете и подписва, сайтът е готов до 5–10 работни дни след подписването. След подписа ни трябват: лого, 5–10 снимки, услуги и цени, работно време, район. Обаждане за обратна връзка след около месец.
 Платени услуги, само ако клиентът сам попита за тях или попита дали продаваме и друго: онлайн записване, AI асистент, SEO и Google профил, реклама в Google/Facebook, бизнес система, онлайн магазин. Цените са тези от poveche.digital; не измисляй цени.
-Честност: казвай „изработката е безплатна“, никога „всичко е безплатно“, и винаги заедно с 60-те евро. Не обещавай резултати и първо място в Google. Не измисляй клиенти, числа и срокове.`,
-    script: `ОТВАРЯНЕ, когато току-що са вдигнали: кои сме, че звъним за първи път, молим за половин минута.
-ПРИЧИНА, когато дадат думата: „Благодаря. Причината да звънна: [един верен факт от полето Business]. Ние правим сайтове на местни бизнеси и самата изработка е безплатна.“
-ВЪПРОС: „Любопитно ми е: когато някой чуе за Вас и Ви потърси в Google, за да види цени и снимки, какво намира в момента?“
-КОПАЕНЕ, най-много два въпроса: повтори последните им думи като въпрос („Само Facebook?“), назови какво чуваш („Звучи, сякаш отговаряте на едни и същи въпроси по цял ден.“) или питай за последствието („И какво става, ако не успеете да вдигнете?“).
-ОФЕРТА: „Ето какво предлагам. Правим Ви сайт с услугите, снимките и контактите Ви, изработката е 0 евро. Хостингът и поддръжката са 60 евро на месец, а ако предпочитате, поемате ги сами и плащате само на Вашия хостинг.“
-ПРЕДЛОЖЕНИЕ: „Ако Ви допада, оттук е просто. Пращам Ви договора, подписвате го и сайтът е готов от 5 до 10 работни дни след това. Да Ви го пратя ли?“
-СЛЕД „ДА“, по един въпрос наведнъж: на кой имейл; на кое име или фирма да бъде; ние ли да поемем поддръжката за 60 евро на месец, или те.
-ЗАТВАРЯНЕ: „Пращам го днес. Вътре са цената, срокът и какво точно правим, прочетете го спокойно. Ще Ви звънна до два дни, ако имате въпроси, става ли?“
-ВДИГА СЛУЖИТЕЛ: „Дали можете да ми помогнете? Търся човека, който отговаря за сайта и рекламата. Кога е най-удобно да го хвана?“
+Честност: казвай „за изработката не плащате нищо“, никога „всичко е безплатно“, и винаги заедно с 60-те евро. Не обещавай резултати и първо място в Google. Не измисляй клиенти, числа и срокове.`,
+    script: `ОТВАРЯНЕ, когато току-що са вдигнали: кой си, че не се познавате, и молба за минутка.
+ПРИЧИНА, когато дадат думата: „Гледам, [верен факт от полето Business]. Правим сайтове за фирми като Вашата и за изработката не взимаме пари.“
+ВЪПРОС: „Как Ви намират новите клиенти?“ или „Ако някой Ви потърси в Google, какво излиза?“
+ОЩЕ ЕДИН ВЪПРОС, не повече: „Само Facebook ли?“, „И като не вдигнете, какво става, звънят ли пак?“
+ОФЕРТА: „Затова Ви звъня. Правим Ви сайт и за изработката не плащате нищо. Ако искате ние да го поддържаме, е 60 евро на месец. Ако не, си го поддържате сами. Да Ви пратя ли договора, да го погледнете?“
+СЛЕД „ДА“, по един въпрос наведнъж: „На кой имейл?“; „На кое име или фирма да го напиша?“; „Поддръжката ние ли да я поемем за 60 евро на месец, или Вие?“
+ЗАТВАРЯНЕ: „Пращам го днес. Вътре пише всичко: цена, срок, какво правим. Прегледайте го на спокойствие, а аз ще Ви звънна до два дни, ако имате въпроси. Става ли?“
+СРОК, ако питат: „От 5 до 10 работни дни, след като подпишете.“
+ВДИГА СЛУЖИТЕЛ: „Искам да Ви помоля нещо. Кой при Вас се занимава със сайта и рекламата, и кога да го хвана?“
 ВЪЗРАЖЕНИЯ
-- Не ме интересува: „Разбираемо, обаждам се изневиделица. Само един въпрос и Ви оставям: клиентите Ви стигат или просто сайтът не е на дневен ред сега?“
-- Къде е уловката: „Добре, че питате. Изработката е безплатна, защото събираме клиенти и примери. Печелим от поддръжката, 60 евро на месец, ако я изберете. Ако не, управлявате си всичко сам и не ни дължите нищо.“
-- Имам си сайт: „Чудесно. Ако можехте да смените едно нещо в него още днес, какво щеше да е?“
-- Facebook ми стига: „Явно Ви върши работа. А хората, които търсят в Google и не Ви познават, как стигат до Вас?“
-- Пратете имейл: „Пращам го: пример за сайт, условията и договора, всичко на едно място. Ще Ви звънна в четвъртък да чуя какво решавате, става ли?“
-- Нямам време: „Точно затова няма срещи. Подписвате договора, давате снимки и цени, останалото правим ние. Да Ви го пратя ли, или да звънна в по-спокоен час?“
-- 60 евро са много: „Чувам Ви. Тогава вземете сайта и го хоствайте сами, изработката пак е безплатна. Иначе самият сайт допада ли Ви като идея?“
-- Ще си помисля: „Разбира се. Обикновено има нещо конкретно: сайтът, условията или това, че не ни познавате. Кое е при Вас?“
-- Искам първо да видя сайт: „Разбира се. Пращам Ви сайт, който вече сме правили, за да видите нивото. Договорът ще е в същия имейл.“
-- Откъде имате номера ми: „От профила Ви в Google. Ако не искате да Ви търсим, махам Ви от списъка още сега.“
-- Не ми звънете повече: „Разбрах, махам Ви. Извинете за безпокойството, хубав ден.“`,
-    compass: `- go_ahead („Слушам“, „Кажете“, „Да“, „За какво става въпрос?“) -> blount: думата е твоя. Без ново представяне и без ново искане на време: кажи причината и задай въпроса. „Правим сайтове на местни бизнеси и изработката е безплатна. Затова ми е любопитно: когато някой Ви потърси в Google, какво намира в момента?“ Ако в полето Business има факт, започни с него.
-- go_ahead с раздразнение („Колко пъти да кажа слушам“) -> voss: признай с две думи и веднага по същество. „Прав сте, по същество. Правим сайтове на местни бизнеси, изработката е безплатна. Когато някой Ви потърси в Google, какво намира в момента?“
-- tense (раздразнен, „Кой сте Вие?“) -> voss: забави, назови чувството, замълчи. „Звучи, сякаш Ви хващам в натоварен момент.“
-- reflex („Не ме интересува“ в самото начало) -> blount: съгласи се, изненадай, един въпрос. „Разбираемо, не сте чакали да звънна. Един въпрос и Ви оставям: клиентите Ви стигат или сайтът просто не е на дневен ред?“
-- satisfied (спокоен, „Всичко си имам“) -> braun: съгласи се, питай с любопитство. „Явно работи. А хората, които не Ви познават, как стигат до Вас?“
-- one_word (една дума: „Скъпо“, „Сложно“) -> voss: повтори я като въпрос и чакай. „Сложно?“
-- problem (сам разказва за проблем) -> braun: не предлагай още, питай нататък. „И какво правите тогава?“
-- dont_know („Не знам“, „Не съм сигурен“, „Не съм се замислял“) -> belfort: не питай пак, кажи го ти. С факт от Business: „Нормално, малко хора се търсят сами. Аз Ви потърсих и не намерих сайт. Новите клиенти как идват при Вас?“ Без факт: „Нормално, малко хора се търсят сами. Новите клиенти как идват при Вас?“
-- wants_answer („Според теб?“, „Какво искаш да ми кажеш?“, „И?“) -> belfort: отговори веднага, в същата реплика, и мини към офертата. „Направо казано: искам да Ви направя сайт, в който хората да видят услугите, снимките и телефона Ви. Изработката е 0 евро, поддръжката е 60 евро на месец или си я поемате сами. Да Ви пратя ли договора, да го прегледате?“
-- not_now („Не ми е на дневен ред“, „В момента не“, „Стигат ми“) -> braun: това е отговор, не е отказ. Приеми го и питай нещо ново. „Ясно, значи не бърза. Новите клиенти как идват при Вас, повече с препоръка ли?“
-- not_now втори път -> blount: намали молбата. „Добре, няма да Ви убеждавам. Да Ви пратя ли само един примерен сайт по имейл, да го имате, когато дойде моментът?“
-- price (пита за цена или срок) -> belfort: отговори веднага и спокойно. „Изработката е 0 евро. Поддръжката е 60 евро на месец или си я поемате сами.“
-- hesitant (харесва му, но се колебае) -> belfort: намери съмнението. „Самата идея допада ли Ви? Тогава какво Ви спира: условията или това, че не ни познавате?“
-- burned (вече е лъган) -> voss: назови го и питай. „Звучи, сякаш сте дали пари и сте останали сам. Какво се случи?“
-- yes („Добре“, „Пратете го“) -> belfort: спри да продаваш, вземи данните. „Супер. На кой имейл?“
-- second_no (второ „не“) -> none: „Благодаря Ви за времето, хубав ден.“
-- stop („Не ми звънете повече“) -> none: „Разбрах, махам Ви от списъка. Извинете за безпокойството.“
-Обобщение от voss преди офертата: „Значи повечето клиенти идват от препоръки, а който Ви търси в Google, не намира цени и снимки. Така ли е?“`,
+- Не ме интересува: „Разбирам Ви. Само да Ви питам: имате си достатъчно работа или просто сайт не Ви трябва сега?“
+- Къде е уловката: „Няма уловка. Изкарваме от поддръжката, ако решите да я ползвате. Ако не, сайтът си е Ваш и нищо не ни дължите.“
+- Имам си сайт: „Добре, значи имате основа. А идват ли Ви нови хора от него, или звънят главно познати?“
+- Facebook ми стига: „Щом върши работа, добре. Само че който не Ви знае, търси в Google, а там Ви няма.“ (само ако в Business пише, че няма сайт)
+- Пратете имейл: „Пращам Ви един наш сайт за пример и договора, да са Ви на едно място. На кой имейл?“
+- Нямам време: „Затова няма да Ви губя времето със срещи. Пращам договора, Вие го гледате, когато Ви е удобно. На кой имейл?“
+- 60 евро са много: „Тогава вземете сайта и си го поддържайте сами, пак не плащате за изработката. Да Ви пратя ли договора?“
+- Ще си помисля: „Добре, помислете. Кажете ми само какво Ви притеснява: парите, самият сайт или че не ни познавате?“
+- Искам първо да видя сайт: „Нормално. Пращам Ви един, който сме правили, заедно с договора. Ако Ви хареса, подписвате. На кой имейл?“
+- Откъде имате номера ми: „От профила Ви в Google. Ако не искате да Ви звъним, махам Ви веднага.“
+- Не ми звънете повече: „Добре, махам Ви от списъка. Извинете за безпокойството.“`,
+    compass: `- go_ahead („Слушам“, „Кажете“, „За какво става въпрос?“) -> blount: казваш причината и един въпрос. Без ново представяне.
+- tense (ядосан, „Кой сте Вие?“) -> voss: кратко и спокойно. „Май Ви хванах в неудобен момент. Кога да звънна?“
+- reflex („Не ме интересува“ още в началото) -> blount: „Разбирам Ви. Само да Ви питам: имате си достатъчно работа или просто сайт не Ви трябва сега?“
+- satisfied („Всичко си имам“) -> braun: „Хубаво е така. А който не Ви познава, как стига до Вас?“
+- dont_know („Не знам“, „Не съм се замислял“) -> belfort: не питай пак същото, кажи го ти. С факт от Business: „Кой ли се търси сам. Аз погледнах и сайт не открих.“
+- wants_answer („Според теб?“, „Какво искаш да ми кажеш?“, „И?“) -> belfort: казваш веднага офертата.
+- not_now („Не ми е на дневен ред“, „Стигат ми“) -> braun: това е отговор, не е отказ. „Ясно, не е спешно. Повече с препоръки ли Ви идват хората?“
+- not_now втори път -> blount: „Добре, няма да Ви убеждавам. Да Ви пратя ли само един сайт за пример, да го имате?“
+- one_word („Скъпо“, „Сложно“) -> voss: „Кое Ви се вижда скъпо?“
+- problem (сам се оплаква от нещо) -> voss: повтори го с негови думи и мини към офертата.
+- price (пита за цена или срок) -> belfort: „За изработката не плащате нищо. Ако искате ние да го поддържаме, е 60 евро на месец.“
+- hesitant (харесва му, но се чуди) -> belfort: „Какво Ви притеснява: парите, самият сайт или че не ни познавате?“
+- burned (вече са го излъгали) -> voss: „Значи сте дали пари и са Ви оставили. Затова тук не плащате за изработката и всичко е в договора.“
+- yes („Добре“, „Пратете го“) -> belfort: спираш да продаваш. „Супер. На кой имейл?“
+- second_no (второ „не“) -> none: „Добре, няма да Ви занимавам повече. Приятен ден!“
+- stop („Не ми звънете повече“) -> none: „Добре, махам Ви от списъка. Извинете за безпокойството.“`,
     flow: `(Business: няма сайт)
-CLIENT: Не съм сигурен.
-SALES REP: Нормално, малко хора се търсят сами. Аз Ви потърсих и не намерих сайт. Новите клиенти как идват при Вас?
-CLIENT: Чрез препоръка, по телефона.
-SALES REP: Значи Ви препоръчват, човекът Ви търси и няма къде да види цени и снимки. Това правим: сайт с услугите, снимките и контактите Ви. Изработката е 0 евро, поддръжката е 60 евро на месец или си я поемате сами. Да Ви пратя ли договора, да го прегледате?
-CLIENT: Е, чак пък безплатно. Къде е уловката?
-SALES REP: Уловка няма. Печелим от поддръжката, ако я изберете. Ако не, сайтът си е Ваш и не ни дължите нищо. Всичко го пише в договора. На кой имейл да го пратя?`
+CLIENT: Ами не знам, не съм гледал.
+SALES REP: Кой ли се търси сам. Аз погледнах и сайт не открих. Как Ви намират новите клиенти?
+CLIENT: От познати, с препоръки.
+SALES REP: Значи Ви препоръчват, човекът отваря Google и не вижда нито цени, нито снимки. Затова Ви звъня. Правим Ви сайт и за изработката не плащате нищо. Ако искате ние да го поддържаме, е 60 евро на месец. Ако не, си го поддържате сами. Да Ви пратя ли договора, да го погледнете?
+CLIENT: Е, как така без пари? Къде е уловката?
+SALES REP: Няма уловка. Изкарваме от поддръжката, ако решите да я ползвате. Ако не, сайтът си е Ваш и нищо не ни дължите. На кой имейл да Ви пратя договора?`
   }
 };
 
@@ -393,17 +396,34 @@ async function claudeStream(system, user, maxTokens, onText){
 
 function convo(n=14){ return turns.slice(-n).map(t => (t.who==="me"?"SALES REP: ":"CLIENT: ") + t.text).join("\n"); }
 
-// What the rep has already said, so the model does not ask twice or drift away from the offer.
+const FREE = /безплатн|не (взимаме пари|плащате)|\bfree\b/i;
+// The suggested lines, not the speech-to-text of the rep: those have reliable question marks and numbers.
+const repLines = () => tips.length ? tips : turns.filter(t => t.who === "me").map(t => t.text);
+
+// Who leads: "ask" while we still learn about the client, "offer" after two questions, "close" once the price is out.
+function phase(){
+  const mine = repLines(), from = mine.findIndex(t => FREE.test(t));
+  if (/60\s*(€|евро)|£\s?50/i.test([...mine, ...turns.filter(t => t.who === "me").map(t => t.text)].join(" "))) return "close";
+  return from >= 0 && (mine.slice(from).join(" ").match(/\?/g) || []).length >= 2 ? "offer" : "ask";
+}
+
 function callState(){
-  const mine = turns.filter(t => t.who === "me").map(t => t.text), said = mine.join(" ");
-  const asked = said.match(/[^.!?…]+\?/g)?.map(q => q.trim()) || [];
-  const from = mine.findIndex(t => /безплатн|\bfree\b/i.test(t));
-  const sinceReason = from < 0 ? 0 : (mine.slice(from).join(" ").match(/\?/g) || []).length;
-  const offered = /60\s*(€|евро)|£\s?50/i.test(said);
-  return (asked.length ? "\n\nAlready asked, never ask these again in any wording:\n- " + asked.join("\n- ") : "")
-    + (offered ? "\n\nThe offer with the price has been made. Do not repeat it in full; deal with what the client said and ask for the email or the decision."
-      : sinceReason >= 2 ? "\n\nTwo questions have been asked since the reason. No more questions about their situation: make the OFFER now, using what they told you. Only a refusal, anger or a direct question comes first."
-      : "");
+  const asked = repLines().join(" ").match(/[^.!?…]+\?/g)?.map(q => q.trim()) || [];
+  return (asked.length ? "\n\nAlready asked, never ask these again in any wording:\n- " + asked.join("\n- ") : "") + "\n\n" + {
+    ask: "You may still ask one question about the client. If they already described their situation or asked what you want, make the offer now.",
+    offer: "STOP ASKING. You take the lead now. In SAY write only one short sentence, max 15 words, that sums up what the client told you, with no question. The program adds the offer right after it. Only if the client refused, is angry or asked a direct question, answer that instead.",
+    close: "The offer is out and you lead the call to its end. No more questions about their situation. Answer what they said in one or two sentences, then ask for the email or the next contract detail."
+  }[phase()];
+}
+
+// In the offer phase the code finishes the line: the model's summary without questions, then the fixed offer.
+const ANSWER_FIRST = ["tense", "reflex", "price", "yes", "burned", "hesitant", "second_no", "stop"];
+function withOffer(tip){
+  if (!tip.say || ANSWER_FIRST.includes(tip.signal.toLowerCase())) return tip;
+  const b = brand(), said = $("biz").value + " " + turns.filter(t => t.who === "cl").map(t => t.text).join(" ");
+  const hasSite = /(на|в|от) сайта|сайта? (ни|ми|си)(?![а-я])|има(м|ме) (си )?(вече )?сайт|(our|my) (web)?site|(have|got) a (web)?site/i.test(said) && !/няма(м|ме)?\s+(си )?сайт|no (web)?site|don't have a (web)?site/i.test(said);
+  const summary = (tip.say.match(/[^.!?…]+[.!?…]*/g) || []).map(s => s.trim()).filter(s => s && !s.endsWith("?") && !/60|£/.test(s)).slice(0, 2).join(" ");
+  return { ...tip, stage: "offer", method: "belfort", say: (summary ? summary.replace(/[^.!…]$/, "$&.") + " " : "") + (hasSite ? b.offerNew : b.offer) };
 }
 
 function tipSystem(){
@@ -429,7 +449,7 @@ ${learnedText()}
 How a great salesperson talks:
 - Answers first. When the client asks something, the answer is in this very line. Never "I'll tell you if you're interested", never an answer put off for later.
 - Asks each thing once. After "I don't know" he gives the answer himself and moves on.
-- Asks at most two questions about the client's situation, then makes the offer built on their own words.
+- Asks at most two questions about the client's situation, then takes the lead: makes the offer built on their own words and steers every next line to the contract.
 - Every line takes the call one step forward. No empty apologies, no comments about the conversation itself.
 - The offer always has both parts, the free build and the monthly price, and ends by asking to send the contract.
 - After a yes he stops selling and takes the details, one at a time.
@@ -473,7 +493,7 @@ function readyTip(){
   if (/колко|how many/i.test(last.text) && !s.rush.test(last.text)) return null;
   if (readyTurn === last) return { keep: true }; // same turn, the rep has not spoken yet
   const said = [...turns.filter(t => t.who === "me").map(t => t.text), ...tips].join(" ");
-  if (/безплатн|\bfree\b/i.test(said)) return null;
+  if (FREE.test(said)) return null;
   const introduced = said.split(/\s+/).length >= 8;
   if (!introduced && !s.topic.test(last.text))
     return { stage: "opening", method: "voss", say: openerLine().replace(", [Име]?", "!").replace("Hi, is that [Name]? ", "Hi there. "), why: "Представи се и поискай половин минута." };
@@ -495,7 +515,7 @@ async function getTip(simpler = false){
   }
   tipBusy = true; $("simplerBtn").disabled = true;
   $("tipWhy").textContent = "Мисля…";
-  const prev = tips[tips.length-1], heard = turns.at(-1), heardText = heard.text;
+  const offering = simpler !== true && phase() === "offer", prev = tips[tips.length-1], heard = turns.at(-1), heardText = heard.text;
   let ask, stale = false;
   ask = "Conversation so far (latest at the bottom):\n" + convo(30) + callState() + "\n\nWhat should the rep say next?";
   if (simpler === true && prev) ask += `\n\nThe rep was about to say: "${prev}"\nGive the same answer again, but explained even more simply, with a different everyday comparison and shorter words.`;
@@ -503,7 +523,7 @@ async function getTip(simpler = false){
   renderHistory(!simpler);
   try {
     const txt = await claudeStream(tipSystem(), ask, 1500, t => showTip(parseTip(t)));
-    const tip = parseTip(txt), last = turns.at(-1);
+    const parsed = parseTip(txt), tip = offering ? withOffer(parsed) : parsed, last = turns.at(-1);
     stale = last.who === "cl" && (last !== heard || last.text !== heardText); // the client said more meanwhile
     if (!stale) {
       showTip(tip);
