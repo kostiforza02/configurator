@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Асистент за обаждания</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f1720;--panel:#16212d;--line:#24344a;--ink:#e8eef5;--soft:#94a7bd;--me:#4fb3e8;--cl:#ffb454;--ok:#2fbf71;--bad:#ef5350;--tip:#1d2b3b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif}
+header{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px 18px;border-bottom:1px solid var(--line);background:var(--panel)}
+header h1{font-size:17px;margin:0 12px 0 0}
+select,input,textarea,button{font:inherit;color:var(--ink);background:#0b121a;border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-height:40px}
+textarea{width:100%;resize:vertical}
+button{cursor:pointer;background:#1f3147;font-weight:600}
+button.go{background:var(--ok);border-color:var(--ok);color:#05210f}
+button.stop{background:var(--bad);border-color:var(--bad);color:#fff}
+button:disabled{opacity:.5;cursor:not-allowed}
+button:focus-visible,input:focus,select:focus,textarea:focus{outline:2px solid var(--me);outline-offset:1px}
+.dot{width:10px;height:10px;border-radius:50%;background:#555;display:inline-block;margin-right:6px}
+.live .dot{background:var(--bad);animation:p 1s infinite}
+@keyframes p{50%{opacity:.3}}
+@media(prefers-reduced-motion:reduce){.live .dot{animation:none}}
+.status{font-size:13px;color:var(--soft)}
+main{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:14px;padding:14px 18px;height:calc(100vh - 66px)}
+.col{display:flex;flex-direction:column;gap:12px;min-height:0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+.card h2{font-size:13px;text-transform:none;color:var(--soft);margin:0 0 8px;font-weight:600}
+#transcript{flex:1;overflow:auto;display:flex;flex-direction:column;gap:8px}
+.turn{padding:8px 10px;border-radius:10px;max-width:92%}
+.turn.me{background:#13283b;border-left:3px solid var(--me);align-self:flex-end}
+.turn.cl{background:#2a2216;border-left:3px solid var(--cl);align-self:flex-start}
+.turn b{font-size:12px;display:block;color:var(--soft)}
+.turn.interim{opacity:.6;font-style:italic}
+#tip{background:var(--tip);border:2px solid var(--me);min-height:150px}
+#tipText{font-size:22px;font-weight:700;line-height:1.3}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:99px;background:#24344a;margin:0 6px 6px 0}
+.tag.obj{background:#5a2a14;color:#ffd2b5}
+#history{flex:1;overflow:auto;font-size:14px}
+#history div{padding:6px 0;border-bottom:1px solid var(--line);color:var(--soft)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.warn{background:#3a2a10;border:1px solid #7a5a1a;color:#ffd98a;padding:8px 10px;border-radius:8px;font-size:13px}
+dialog{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:12px;max-width:640px;width:92vw}
+dialog label{display:block;font-size:13px;color:var(--soft);margin:10px 0 4px}
+dialog input,dialog select{width:100%}
+#summaryOut{white-space:pre-wrap;font-size:14px;max-height:50vh;overflow:auto}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr);height:auto}#transcript{min-height:300px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Асистент за обаждания</h1>
+  <select id="brand" aria-label="Бранд">
+    <option value="stratford">Stratford Digital · UK · English</option>
+    <option value="poveche">Poveche Digital · България · Български</option>
+  </select>
+  <input id="biz" placeholder="Бизнес и какво забеляза (напр. Studio26, няма сайт, само Fresha)" style="flex:1;min-width:220px" aria-label="Бизнес">
+  <button id="startBtn" class="go">Старт</button>
+  <button id="stopBtn" class="stop" disabled>Край на разговора</button>
+  <button id="setBtn">Настройки</button>
+  <span id="live" class="status"><span class="dot"></span><span id="statusText">Готов</span></span>
+</header>
+
+<main>
+  <section class="col">
+    <div id="disclose" class="warn" hidden></div>
+    <div class="card" style="flex:1;display:flex;flex-direction:column;min-height:0">
+      <h2>Разговор (синьо: ти · оранжево: клиентът)</h2>
+      <div id="transcript" aria-live="polite"></div>
+    </div>
+    <div class="card">
+      <h2>Пробен режим / ръчно: напиши какво каза клиентът и натисни Enter</h2>
+      <div class="row">
+        <input id="manual" placeholder="Напр. What's the catch?" style="flex:1">
+        <button id="askBtn">Подсказка сега</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="col">
+    <div id="tip" class="card" aria-live="assertive">
+      <h2>Кажи сега</h2>
+      <div id="tags"></div>
+      <div id="tipText">Натисни „Старт“. Избери таба с телефона (напр. JustCall) и отметни „Сподели аудиото на таба“.</div>
+      <p id="tipWhy" class="status" style="margin:8px 0 0"></p>
+    </div>
+    <div class="card" style="flex:1;display:flex;flex-direction:column;min-height:0">
+      <h2>Предишни подсказки</h2>
+      <div id="history"></div>
+    </div>
+  </section>
+</main>
+
+<dialog id="settings">
+  <h2 style="margin-top:0">Настройки</h2>
+  <p class="status">Ключовете се пазят само в този браузър (localStorage) и се пращат директно към Deepgram и Anthropic. Не ползвай страницата на чужд компютър.</p>
+  <label for="dgKey">Deepgram API ключ</label><input id="dgKey" type="password" autocomplete="off">
+  <label for="anKey">Anthropic API ключ</label><input id="anKey" type="password" autocomplete="off">
+  <label for="model">Claude модел за подсказки</label><input id="model" value="claude-haiku-5-5">
+  <label for="dgEn">Deepgram модел за английски</label><input id="dgEn" value="nova-3">
+  <label for="dgBg">Deepgram модел за български</label><input id="dgBg" value="nova-2">
+  <div class="row" style="margin-top:14px;justify-content:flex-end">
+    <button id="saveSet" class="go">Запази</button>
+  </div>
+</dialog>
+
+<dialog id="summary">
+  <h2 style="margin-top:0">Обобщение на разговора</h2>
+  <div id="summaryOut">Обобщавам…</div>
+  <div class="row" style="margin-top:14px;justify-content:flex-end">
+    <button id="copySum">Копирай обобщението</button>
+    <button id="copyTr">Копирай целия разговор</button>
+    <a id="dlTr" download="razgovor.txt"><button type="button">Свали .txt</button></a>
+    <button id="closeSum">Затвори</button>
+  </div>
+</dialog>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store = {
+  get(k, d=""){ try { return localStorage.getItem("ca_"+k) ?? d; } catch { return d; } },
+  set(k, v){ try { localStorage.setItem("ca_"+k, v); } catch {} }
+};
+
+/* ---------- Brand knowledge (from the sales scripts) ---------- */
+const BRANDS = {
+  stratford: {
+    lang: "en-GB", out: "British English",
+    disclose: "Кажи в началото: “Just so you know, I use a tool that transcribes my calls so I can take notes.”",
+    kb: `Company: Stratford Digital (stratford.digital), small team based in the EU, works with registered UK businesses (Ltd, LLP, PLC).
+Main offer: a completely FREE website (up to 5 pages, mobile-first, services, photos, reviews, contact form, basic SEO). No catch on the build.
+After the build the client chooses: host it themselves at no cost from us, OR we host and maintain it for £50/month (hosting, security, backups, small updates, cancel any time). Domain and site are always the client's.
+Why free: we are building our client base locally; we earn trust with real work; most stay for hosting, some later want booking, AI assistant, SEO or ads.
+Next step to ask for: logo, 5–10 photos, services with prices, opening hours, area; first version in 5–10 working days. Then a feedback call after about a month.
+Paid services later (offer only the one that fixes the problem they mention): online booking upgrade (from £1,049 as a full Booking-First site), AI assistant for site/Instagram/WhatsApp, SEO & Google Business Profile work, ads management £299/month plus their own ad budget, Business Tool from £1,799, Online Shop from £1,599.
+Rules: never promise rankings or results; be honest about the £50 option; if they say not interested, thank them and stop; if they want email, get the address and send details.`
+  },
+  poveche: {
+    lang: "bg", out: "Bulgarian (use the formal 'вие' unless the client uses 'ти')",
+    disclose: "Кажи в началото: „Само да кажа, че ползвам програма, която записва бележки от разговора.“",
+    kb: `Компания: Повече Дигитъл (poveche.digital), българската версия на Stratford Digital.
+Основно предложение: напълно БЕЗПЛАТЕН сайт (до 5 страници, за телефон и компютър, услуги, снимки, отзиви, форма за контакт, основно SEO). Няма уловка.
+След изработката клиентът избира: поддържа го сам без да ни дължи нищо, ИЛИ ние го хостваме и поддържаме за 60 евро на месец (хостинг, сигурност, архиви, дребни промени, без обвързване). Сайтът и домейнът винаги са негови.
+Защо е безплатно: искаме повече клиенти в града, печелим доверие със свършена работа; повечето остават за поддръжката, някои после искат онлайн записване, AI асистент, SEO или реклама.
+Следваща стъпка: лого, 5–10 снимки, услуги и цени, работно време, район; първа версия до 5–10 работни дни. Обаждане за обратна връзка след около месец.
+Платени услуги по-късно (само тази, която решава проблема, който клиентът е казал): онлайн записване, AI асистент, SEO и Google профил, реклама в Google/Facebook, бизнес система, онлайн магазин. Цените са тези от poveche.digital; не измисляй цени.
+Правила: не обещавай резултати и първо място в Google; бъди честен за 60 евро; ако каже „не ми трябва“, благодари и спри; ако иска Viber или имейл, вземи контакта.`
+  }
+};
+
+/* ---------- State ---------- */
+let turns = [], interim = { me:"", cl:"" }, sockets = [], recorders = [], streams = [], keepAlive = null;
+let tipTimer = null, tipBusy = false, lastTipAt = 0, running = false, startedAt = null;
+
+function brand(){ return BRANDS[$("brand").value]; }
+function setStatus(t, live=false){ $("statusText").textContent = t; $("live").classList.toggle("live", live); }
+
+function render(){
+  const box = $("transcript");
+  let html = turns.map(t => `<div class="turn ${t.who}"><b>${t.who==="me"?"Ти":"Клиентът"}</b>${esc(t.text)}</div>`).join("");
+  for (const who of ["me","cl"]) if (interim[who]) html += `<div class="turn ${who} interim"><b>${who==="me"?"Ти":"Клиентът"}…</b>${esc(interim[who])}</div>`;
+  box.innerHTML = html || `<p class="status">Тук ще се появи разговорът.</p>`;
+  box.scrollTop = box.scrollHeight;
+}
+
+function addTurn(who, text){
+  text = text.trim(); if (!text) return;
+  const last = turns[turns.length-1];
+  if (last && last.who === who && Date.now() - last.at < 4000) { last.text += " " + text; last.at = Date.now(); }
+  else turns.push({ who, text, at: Date.now() });
+  interim[who] = "";
+  render();
+  if (who === "cl") scheduleTip();
+}
+
+/* ---------- Claude tips ---------- */
+function scheduleTip(){ clearTimeout(tipTimer); tipTimer = setTimeout(getTip, 700); }
+
+async function claude(system, user, maxTokens){
+  const key = store.get("anKey");
+  if (!key) throw new Error("Няма Anthropic ключ (Настройки).");
+  const r = await fetch("https://api.anthropic.com/v1/messages", {
+    method: "POST",
+    headers: { "x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json", "anthropic-dangerous-direct-browser-access": "true" },
+    body: JSON.stringify({ model: store.get("model","claude-haiku-5-5"), max_tokens: maxTokens, system, messages: [{ role: "user", content: user }] })
+  });
+  if (!r.ok) throw new Error("Claude грешка " + r.status + ": " + (await r.text()).slice(0, 200));
+  const j = await r.json();
+  return (j.content || []).map(c => c.text || "").join("");
+}
+
+function convo(n=14){ return turns.slice(-n).map(t => (t.who==="me"?"SALES REP: ":"CLIENT: ") + t.text).join("\n"); }
+
+async function getTip(){
+  if (tipBusy || !turns.length) return;
+  tipBusy = true; lastTipAt = Date.now();
+  $("tipWhy").textContent = "Мисля…";
+  const b = brand();
+  const system = `You are a live sales coach whispering to a sales rep during a phone call. Be fast and concrete.
+Knowledge (use only this, never invent prices or promises):
+${b.kb}
+Business being called: ${$("biz").value || "unknown"}.
+Return ONLY JSON: {"stage":"opening|discovery|offer|objection|close|other","objection":"short label or empty","say":"the exact next sentence(s) the rep should say, max 35 words, in ${b.out}","why":"max 12 words in Bulgarian explaining the move"}`;
+  try {
+    const txt = await claude(system, "Conversation so far (latest at the bottom):\n" + convo() + "\n\nWhat should the rep say next?", 300);
+    const m = txt.match(/\{[\s\S]*\}/); const j = JSON.parse(m ? m[0] : txt);
+    showTip(j);
+  } catch (e) { $("tipWhy").textContent = e.message; }
+  tipBusy = false;
+}
+
+const STAGE = { opening:"Начало", discovery:"Въпроси", offer:"Предложение", objection:"Възражение", close:"Затваряне", other:"Друго" };
+function showTip(j){
+  const prev = $("tipText").textContent;
+  if (prev && !prev.startsWith("Натисни")) $("history").insertAdjacentHTML("afterbegin", `<div>${esc(prev)}</div>`);
+  $("tags").innerHTML = `<span class="tag">${esc(STAGE[j.stage] || j.stage || "")}</span>` + (j.objection ? `<span class="tag obj">${esc(j.objection)}</span>` : "");
+  $("tipText").textContent = j.say || "";
+  $("tipWhy").textContent = j.why || "";
+}
+
+/* ---------- Deepgram streaming ---------- */
+function dgUrl(){
+  const b = brand(), en = b.lang !== "bg";
+  const p = new URLSearchParams({ model: en ? store.get("dgEn","nova-3") : store.get("dgBg","nova-2"), language: b.lang, punctuate:"true", smart_format:"true", interim_results:"true", endpointing:"300", utterance_end_ms:"1000" });
+  return "wss://api.deepgram.com/v1/listen?" + p;
+}
+
+function openStream(stream, who){
+  return new Promise((resolve, reject) => {
+    const ws = new WebSocket(dgUrl(), ["token", store.get("dgKey")]);
+    ws.onopen = () => {
+      const rec = new MediaRecorder(stream, { mimeType: "audio/webm;codecs=opus" });
+      rec.ondataavailable = e => { if (e.data.size && ws.readyState === 1) ws.send(e.data); };
+      rec.start(250); recorders.push(rec); resolve();
+    };
+    ws.onmessage = ev => {
+      const d = JSON.parse(ev.data);
+      if (d.type !== "Results") return;
+      const text = d.channel?.alternatives?.[0]?.transcript || "";
+      if (!text) return;
+      if (d.is_final) addTurn(who, text); else { interim[who] = text; render(); }
+    };
+    ws.onerror = () => reject(new Error("Deepgram не прие връзката. Провери ключа."));
+    ws.onclose = e => { if (running && e.code !== 1000) setStatus("Връзката с Deepgram се прекъсна (" + e.code + ")"); };
+    sockets.push(ws);
+  });
+}
+
+async function start(){
+  if (!store.get("dgKey") || !store.get("anKey")) { $("settings").showModal(); return; }
+  if (!window.MediaRecorder) { alertBox("Този браузър не поддържа запис. Ползвай Chrome."); return; }
+  turns = []; interim = { me:"", cl:"" }; render(); $("history").innerHTML = "";
+  $("startBtn").disabled = true;
+  try {
+    setStatus("Разреши микрофона…");
+    const mic = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
+    streams.push(mic);
+    setStatus("Избери таба с телефона и отметни аудиото…");
+    const tab = await navigator.mediaDevices.getDisplayMedia({ video: true, audio: true });
+    streams.push(tab);
+    tab.getVideoTracks().forEach(t => t.stop());
+    const tabAudio = tab.getAudioTracks();
+    running = true; startedAt = new Date();
+    await openStream(mic, "me");
+    if (tabAudio.length) await openStream(new MediaStream(tabAudio), "cl");
+    else alertBox("Не е споделено аудио от таба, затова чувам само теб. Пусни отново и отметни „Сподели аудиото на таба“, или пиши репликите на клиента в пробния режим.");
+    keepAlive = setInterval(() => sockets.forEach(ws => ws.readyState === 1 && ws.send(JSON.stringify({ type: "KeepAlive" }))), 8000);
+    $("stopBtn").disabled = false;
+    $("disclose").hidden = false; $("disclose").textContent = brand().disclose;
+    setStatus("На живо", true);
+    $("tipText").textContent = "Слушам. Подсказките идват, след като клиентът каже нещо.";
+  } catch (e) {
+    cleanup(); $("startBtn").disabled = false;
+    setStatus("Готов"); alertBox(e.message || "Няма разрешение за микрофона или таба.");
+  }
+}
+
+function cleanup(){
+  running = false; clearInterval(keepAlive);
+  recorders.forEach(r => { try { r.stop(); } catch {} });
+  sockets.forEach(ws => { try { ws.readyState === 1 && ws.send(JSON.stringify({ type: "CloseStream" })); ws.close(1000); } catch {} });
+  streams.forEach(s => s.getTracks().forEach(t => t.stop()));
+  recorders = []; sockets = []; streams = [];
+}
+
+function alertBox(msg){ $("disclose").hidden = false; $("disclose").textContent = msg; }
+
+/* ---------- End of call ---------- */
+function transcriptText(){
+  const head = `${$("brand").selectedOptions[0].text}\n${$("biz").value}\n${(startedAt||new Date()).toLocaleString("bg-BG")}\n\n`;
+  return head + turns.map(t => (t.who==="me"?"Аз: ":"Клиент: ") + t.text).join("\n");
+}
+
+async function stop(){
+  cleanup();
+  $("stopBtn").disabled = true; $("startBtn").disabled = false;
+  $("disclose").hidden = true; setStatus("Готов");
+  const blob = new Blob([transcriptText()], { type: "text/plain;charset=utf-8" });
+  $("dlTr").href = URL.createObjectURL(blob);
+  $("summary").showModal();
+  if (!turns.length) { $("summaryOut").textContent = "Няма записан разговор."; return; }
+  $("summaryOut").textContent = "Обобщавам…";
+  const b = brand();
+  try {
+    const txt = await claude(`You summarise sales calls for the rep, in Bulgarian. Knowledge:\n${b.kb}`,
+`Business: ${$("biz").value || "unknown"}\nTranscript:\n${convo(400)}\n\nWrite in Bulgarian, short, with these headings:
+Резултат (едно изречение)
+Статус за таблицата (едно от: Без отговор, Чакаме материали, В изработка, Предаден, Обратна връзка, Предложение изпратено, Клиент, Отказ)
+Хостинг избор (ако е казан)
+Какво каза клиентът (проблеми, нужди, възражения)
+Следваща стъпка и дата
+Съобщение за изпращане (на езика на разговора, готово за копиране)`, 900);
+    $("summaryOut").textContent = txt;
+  } catch (e) { $("summaryOut").textContent = e.message; }
+}
+
+/* ---------- Events ---------- */
+$("startBtn").addEventListener("click", start);
+$("stopBtn").addEventListener("click", stop);
+$("askBtn").addEventListener("click", () => { const v = $("manual").value; if (v) { addTurn("cl", v); $("manual").value = ""; } else getTip(); });
+$("manual").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); $("askBtn").click(); } });
+$("setBtn").addEventListener("click", () => $("settings").showModal());
+$("saveSet").addEventListener("click", () => { ["dgKey","anKey","model","dgEn","dgBg"].forEach(k => store.set(k, $(k).value.trim())); $("settings").close(); });
+$("closeSum").addEventListener("click", () => $("summary").close());
+$("copySum").addEventListener("click", () => navigator.clipboard.writeText($("summaryOut").textContent).catch(()=>{}));
+$("copyTr").addEventListener("click", () => navigator.clipboard.writeText(transcriptText()).catch(()=>{}));
+$("brand").addEventListener("change", () => store.set("brand", $("brand").value));
+$("biz").addEventListener("input", () => store.set("biz", $("biz").value));
+window.addEventListener("beforeunload", cleanup);
+
+["dgKey","anKey","model","dgEn","dgBg"].forEach(k => { const v = store.get(k); if (v) $(k).value = v; });
+$("brand").value = store.get("brand","stratford"); $("biz").value = store.get("biz");
+render();
+}
+</script>
+</body>
+</html>
