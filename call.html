@@ -54,8 +54,8 @@ dialog input,dialog select{width:100%}
 <header>
   <h1>Асистент за обаждания</h1>
   <select id="brand" aria-label="Бранд">
-    <option value="stratford">Stratford Digital · UK · English</option>
     <option value="poveche">Poveche Digital · България · Български</option>
+    <option value="stratford">Stratford Digital · UK · English</option>
   </select>
   <input id="biz" placeholder="Бизнес и какво забеляза (напр. Studio26, няма сайт, само Fresha)" style="flex:1;min-width:220px" aria-label="Бизнес">
   <button id="startBtn" class="go">Старт</button>
@@ -135,19 +135,43 @@ const BRANDS = {
   stratford: {
     lang: "en-GB", out: "plain British English",
     banned: "“Absolutely”, “I completely understand”, “Great question”",
-    tone: "Use plain British English with contractions and no jargon.",
+    tone: "Use plain British English with contractions and no jargon. Calm, dry and modest, never gushing or pushy. Never say \"I hear what you're saying\"; say \"That's fair\".",
     examples: `Hosting: “A website has to live somewhere online, like a shop you rent. Hosting is the rent.”
 Maintenance: “We keep it running, keep it safe, and if you want a price or a photo changed, we do it for you.”
 Doing it yourself: “You take the site and pay a host of your choice. You owe us nothing.”
 Free: “We build it for free because we want you to see how we work. You only pay if you want us to look after it.”`,
     disclose: "Кажи в началото: “Just so you know, I use a tool that transcribes my calls so I can take notes.”",
+    contract: "",
+    opener: "Hi, is that [Name]? It's Konstantin from Stratford Digital. We haven't spoken before, so this is a cold call, I'm afraid. I was looking at your business on Google and noticed something. Could I take thirty seconds to explain, and then you can tell me if it's any use?",
     kb: `Company: Stratford Digital (stratford.digital), small team based in the EU, works with registered UK businesses (Ltd, LLP, PLC).
-Main offer: a completely FREE website (up to 5 pages, mobile-first, services, photos, reviews, contact form, basic SEO). No catch on the build.
-After the build the client chooses: host it themselves at no cost from us, OR we host and maintain it for £50/month (hosting, security, backups, small updates, cancel any time). Domain and site are always the client's.
-Why free: we are building our client base locally; we earn trust with real work; most stay for hosting, some later want booking, AI assistant, SEO or ads.
-Next step to ask for: logo, 5–10 photos, services with prices, opening hours, area; first version in 5–10 working days. Then a feedback call after about a month.
-Paid services later (offer only the one that fixes the problem they mention): online booking upgrade (from £1,049 as a full Booking-First site), AI assistant for site/Instagram/WhatsApp, SEO & Google Business Profile work, ads management £299/month plus their own ad budget, Business Tool from £1,799, Online Shop from £1,599.
-Rules: never promise rankings or results; be honest about the £50 option; if they say not interested, thank them and stop; if they want email, get the address and send details.`
+Main offer: we build the website for FREE (up to 5 pages, mobile-first, services, photos, reviews, contact form, basic SEO).
+After the build the client chooses: host it themselves and owe us nothing, OR we host and maintain it for £50/month (hosting, security, backups, small updates, cancel any time). Domain and site are always the client's.
+Why free: we are building up clients and examples. We earn from the £50/month if they choose it.
+Process: NO meetings. We email the contract, they read it and sign it, and the site is ready 5–10 working days after signing. After signing we need: logo, 5–10 photos, services with prices, opening hours, area. Feedback call about a month later.
+Paid services, only if the client asks about them or asks whether we sell anything else: booking upgrade (from £1,049 as a full Booking-First site), AI assistant for site/Instagram/WhatsApp, SEO & Google Business Profile work, ads management £299/month plus their own ad budget, Business Tool from £1,799, Online Shop from £1,599.
+Honesty: say "the build is free", never "everything is free", and always give the £50 option with it. Never promise rankings or results. Never invent clients, numbers or deadlines. If asked where we are, say we are a small team based in the EU and they can look us up at stratford.digital.`,
+    script: `OPENING, when they have just answered: who we are, that it is a cold call, ask for thirty seconds.
+REASON, when they let you speak: "Thank you. The reason I'm calling is [one true fact from the Business field]. We build websites for local businesses, and the build itself is free."
+QUESTION: "Just out of curiosity, when someone hears about you and looks you up to check prices or photos, what do they find at the moment?"
+DIG, two questions at most: repeat their last words as a question ("Just Facebook?"), name what you hear ("Sounds like most of your work comes through word of mouth."), or ask what follows ("And if they can't find much, do you think they still ring?").
+OFFER: "Here's the idea. We build you a site with your services, photos and contact details, and the build costs nothing. If you'd like us to look after it, that's £50 a month. If you'd rather host it yourself, you don't pay us anything."
+ASK: "If you're happy with that, I send you a contract, you sign it, and your site's ready five to ten working days later. Would you be against me sending it over?" Here "no" means yes.
+AFTER YES, one question at a time: best email; whose name or company it should be in; whether we host it for £50 a month or they do it themselves.
+CLOSE: "Great, I'll send it today. The price, the timing and what's included are all in there, so take your time reading it. Would you mind if I rang in a couple of days, in case you've any questions?"
+SOMEONE ELSE ANSWERS: "I wonder if you could help me. Who looks after the website and marketing side of things? When's a good time to catch them?"
+OBJECTIONS
+- Not interested: "That's fair, I did ring out of the blue. One quick question and I'll leave you be: have you got plenty of work on, or is a website just not a priority?"
+- What's the catch: "Good of you to ask. We're building up clients and examples, so we don't charge for the build. We earn from the £50 a month, if you choose it."
+- I'll bear it in mind (in Britain this usually means no): "No problem at all. Shall I leave it there, or is there something specific that puts you off?"
+- Email me something: "Of course. I'll send an example site, the terms and the contract, so it's all in one place. Would you mind if I rang on Thursday to see what you thought?"
+- Already have a website: "Good stuff. If you could change one thing about it, what would it be?"
+- Facebook is enough: "Sounds like it's doing the job. What about people searching on Google who don't know you yet?"
+- Too small: "That's who we do this for. We put it together and you just check it. Shall I send the contract over, so you can see what's involved?"
+- Busy: "I'll let you get on. There are no meetings with this, just a contract to read when it suits you. Shall I send it, or ring back at a better time?"
+- £50 is a lot: "I understand. Then host it yourself, the build is still free. Cost aside, would a site be useful to you?"
+- Want to see a site first: "Of course. I'll send you one we've already built, so you can judge the standard. The contract will be in the same email."
+- Calling from abroad: "Yes, we're a small team based in the EU. You can look us up at stratford.digital while we talk."
+- Don't call again: "Understood, I'll take you off our list now. Sorry to have bothered you."`
   },
   poveche: {
     lang: "bg", out: "Bulgarian",
@@ -158,13 +182,36 @@ Rules: never promise rankings or results; be honest about the £50 option; if th
 Да го поддържаш сам: „Взимате си сайта и си плащате хостинга при когото искате. На нас не ни дължите нищо.“
 Безплатно: „Правим го без пари, защото искаме да видите как работим. Плащате само ако искате ние да се грижим за него.“`,
     disclose: "Кажи в началото: „Само да кажа, че ползвам програма, която записва бележки от разговора.“",
+    contract: "",
+    opener: "Здравейте, [Име]? Казвам се Константин, от Poveche Digital. Не се познаваме, звъня Ви за първи път. Разгледах профила Ви в Google и затова се обаждам. Може ли половин минута да Ви кажа защо, пък Вие решавате дали има смисъл?",
     kb: `Компания: Повече Дигитъл (poveche.digital), българската версия на Stratford Digital.
-Основно предложение: напълно БЕЗПЛАТЕН сайт (до 5 страници, за телефон и компютър, услуги, снимки, отзиви, форма за контакт, основно SEO). Няма уловка.
-След изработката клиентът избира: поддържа го сам без да ни дължи нищо, ИЛИ ние го хостваме и поддържаме за 60 евро на месец (хостинг, сигурност, архиви, дребни промени, без обвързване). Сайтът и домейнът винаги са негови.
-Защо е безплатно: искаме повече клиенти в града, печелим доверие със свършена работа; повечето остават за поддръжката, някои после искат онлайн записване, AI асистент, SEO или реклама.
-Следваща стъпка: лого, 5–10 снимки, услуги и цени, работно време, район; първа версия до 5–10 работни дни. Обаждане за обратна връзка след около месец.
-Платени услуги по-късно (само тази, която решава проблема, който клиентът е казал): онлайн записване, AI асистент, SEO и Google профил, реклама в Google/Facebook, бизнес система, онлайн магазин. Цените са тези от poveche.digital; не измисляй цени.
-Правила: не обещавай резултати и първо място в Google; бъди честен за 60 евро; ако каже „не ми трябва“, благодари и спри; ако иска Viber или имейл, вземи контакта.`
+Основно предложение: изработката на сайта е БЕЗПЛАТНА (до 5 страници, за телефон и компютър, услуги, снимки, отзиви, форма за контакт, основно SEO).
+След изработката клиентът избира: поддържа го сам и не ни дължи нищо, ИЛИ ние го хостваме и поддържаме за 60 евро на месец (хостинг, сигурност, архиви, дребни промени, без обвързване). Сайтът и домейнът винаги са негови.
+Защо е безплатно: събираме клиенти и примери. Печелим от поддръжката, ако я избере.
+Процес: НЯМА срещи. Пращаме договора по имейл, клиентът го чете и подписва, сайтът е готов до 5–10 работни дни след подписването. След подписа ни трябват: лого, 5–10 снимки, услуги и цени, работно време, район. Обаждане за обратна връзка след около месец.
+Платени услуги, само ако клиентът сам попита за тях или попита дали продаваме и друго: онлайн записване, AI асистент, SEO и Google профил, реклама в Google/Facebook, бизнес система, онлайн магазин. Цените са тези от poveche.digital; не измисляй цени.
+Честност: казвай „изработката е безплатна“, никога „всичко е безплатно“, и винаги заедно с 60-те евро. Не обещавай резултати и първо място в Google. Не измисляй клиенти, числа и срокове.`,
+    script: `ОТВАРЯНЕ, когато току-що са вдигнали: кои сме, че звъним за първи път, молим за половин минута.
+ПРИЧИНА, когато дадат думата: „Благодаря. Причината да звънна: [един верен факт от полето Business]. Ние правим сайтове на местни бизнеси и самата изработка е безплатна.“
+ВЪПРОС: „Любопитно ми е: когато някой чуе за Вас и Ви потърси в Google, за да види цени и снимки, какво намира в момента?“
+КОПАЕНЕ, най-много два въпроса: повтори последните им думи като въпрос („Само Facebook?“), назови какво чуваш („Звучи, сякаш отговаряте на едни и същи въпроси по цял ден.“) или питай за последствието („И какво става, ако не успеете да вдигнете?“).
+ОФЕРТА: „Ето какво предлагам. Правим Ви сайт с услугите, снимките и контактите Ви, изработката е 0 евро. Хостингът и поддръжката са 60 евро на месец, а ако предпочитате, поемате ги сами и плащате само на Вашия хостинг.“
+ПРЕДЛОЖЕНИЕ: „Ако Ви допада, оттук е просто. Пращам Ви договора, подписвате го и сайтът е готов от 5 до 10 работни дни след това. Да Ви го пратя ли?“
+СЛЕД „ДА“, по един въпрос наведнъж: на кой имейл; на кое име или фирма да бъде; ние ли да поемем поддръжката за 60 евро на месец, или те.
+ЗАТВАРЯНЕ: „Пращам го днес. Вътре са цената, срокът и какво точно правим, прочетете го спокойно. Ще Ви звънна до два дни, ако имате въпроси, става ли?“
+ВДИГА СЛУЖИТЕЛ: „Дали можете да ми помогнете? Търся човека, който отговаря за сайта и рекламата. Кога е най-удобно да го хвана?“
+ВЪЗРАЖЕНИЯ
+- Не ме интересува: „Разбираемо, обаждам се изневиделица. Само един въпрос и Ви оставям: клиентите Ви стигат или просто сайтът не е на дневен ред сега?“
+- Къде е уловката: „Добре, че питате. Изработката е безплатна, защото събираме клиенти и примери. Печелим от поддръжката, 60 евро на месец, ако я изберете. Ако не, управлявате си всичко сам и не ни дължите нищо.“
+- Имам си сайт: „Чудесно. Ако можехте да смените едно нещо в него още днес, какво щеше да е?“
+- Facebook ми стига: „Явно Ви върши работа. А хората, които търсят в Google и не Ви познават, как стигат до Вас?“
+- Пратете имейл: „Пращам го: пример за сайт, условията и договора, всичко на едно място. Ще Ви звънна в четвъртък да чуя какво решавате, става ли?“
+- Нямам време: „Точно затова няма срещи. Подписвате договора, давате снимки и цени, останалото правим ние. Да Ви го пратя ли, или да звънна в по-спокоен час?“
+- 60 евро са много: „Чувам Ви. Тогава вземете сайта и го хоствайте сами, изработката пак е безплатна. Иначе самият сайт допада ли Ви като идея?“
+- Ще си помисля: „Разбира се. Обикновено има нещо конкретно: сайтът, условията или това, че не ни познавате. Кое е при Вас?“
+- Искам първо да видя сайт: „Разбира се. Пращам Ви сайт, който вече сме правили, за да видите нивото. Договорът ще е в същия имейл.“
+- Откъде имате номера ми: „От профила Ви в Google. Ако не искате да Ви търсим, махам Ви от списъка още сега.“
+- Не ми звънете повече: „Разбрах, махам Ви. Извинете за безпокойството, хубав ден.“`
   }
 };
 
@@ -241,9 +288,17 @@ function tipSystem(){
   return `You are a live sales coach whispering to a sales rep during a phone call. The rep reads your line and says it out loud, so it must sound like a real person talking, never like an AI.
 Knowledge (use only this, never invent prices or promises):
 ${b.kb}
+${b.contract ? "Contract terms (the final word on terms):\n" + b.contract : "Contract terms: not loaded yet. If asked about a term that is not in the knowledge, say you will check it and reply in writing."}
+Call script. Work out which step the call is at and give the next one. Keep close to these words, but answer what the client actually said:
+${b.script}
 Business being called: ${$("biz").value || "unknown"}.
 Rules:
-- Speak like a friendly local salesperson on the phone: short, simple, spoken sentences. Max 2 sentences, max 30 words.
+- Speak like a friendly local salesperson on the phone: short, simple, spoken sentences. Max 2 sentences, max 30 words. Only for OFFER, ASK and CLOSE: up to 4 sentences, 55 words.
+- One step at a time. Never jump to the offer before the client has answered at least one question, unless they ask about price.
+- Goal: a verbal yes and an email address for the contract. Never offer a meeting, video call or demo.
+- First "no" or brush-off: agree calmly, then one hook question from the objections list. Second "no": thank them and end the call warmly. If they ask not to be called again: confirm removal, apologise and stop, with no hook.
+- Never read square brackets aloud. Use a fact only if it is in the Business field or the conversation; otherwise leave it out.
+- If the client asks whether we sell anything else, or whether they are talking to a machine or being transcribed, answer truthfully.
 - Never start with filler such as ${b.banned}. No lists, no formal words, no technical words.
 - Answer the exact question the client just asked first. Then, only if it fits, add one short question to keep the conversation going.
 - If the client says they don't understand, explain with an everyday comparison, not technical words.
@@ -263,7 +318,7 @@ async function getTip(simpler = false){
   tipBusy = true; $("simplerBtn").disabled = true;
   $("tipWhy").textContent = "Мисля…";
   const prev = tips[tips.length-1];
-  let ask = "Conversation so far (latest at the bottom):\n" + convo() + "\n\nWhat should the rep say next?";
+  let ask = "Conversation so far (latest at the bottom):\n" + convo(30) + "\n\nWhat should the rep say next?";
   if (simpler === true && prev) ask += `\n\nThe rep was about to say: "${prev}"\nGive the same answer again, but explained even more simply, with a different everyday comparison and shorter words.`;
   else simpler = false;
   renderHistory(!simpler);
@@ -354,7 +409,7 @@ async function start(){
     $("stopBtn").disabled = false;
     $("disclose").hidden = false; $("disclose").textContent = brand().disclose;
     setStatus("На живо", true);
-    $("tipText").textContent = "Слушам. Подсказките идват, след като клиентът каже нещо.";
+    $("tags").innerHTML = ""; $("tipText").textContent = brand().opener; $("tipWhy").textContent = "Кажи това, когато вдигнат.";
   } catch (e) {
     cleanup(); $("startBtn").disabled = false;
     setStatus("Готов"); alertBox(e.message || "Няма разрешение за микрофона или таба.");
@@ -391,11 +446,14 @@ async function stop(){
     const txt = await claude(`You summarise sales calls for the rep, in Bulgarian. Knowledge:\n${b.kb}`,
 `Business: ${$("biz").value || "unknown"}\nTranscript:\n${convo(400)}\n\nWrite in Bulgarian, short, with these headings:
 Резултат (едно изречение)
-Статус за таблицата (едно от: Без отговор, Чакаме материали, В изработка, Предаден, Обратна връзка, Предложение изпратено, Клиент, Отказ)
+Статус за таблицата (едно от: Без отговор, Чакаме материали, В изработка, Предаден, Обратна връзка, Предложение изпратено, Договор изпратен, Договор подписан, Клиент, Отказ)
 Хостинг избор (ако е казан)
+Данни за договора (имейл, име или фирма; напиши „липсва“, ако не е казано)
 Какво каза клиентът (проблеми, нужди, възражения)
 Следваща стъпка и дата
-Съобщение за изпращане (на езика на разговора, готово за копиране)`, 900);
+Съобщение за изпращане (на езика на разговора, готово за копиране; ако клиентът е съгласен, съобщението придружава договора и казва, че сайтът е готов 5–10 работни дни след подписването)
+
+Ако клиентът е поискал да не му звъним, първият ред от отговора да е: НЕ ЗВЪНИ ПОВЕЧЕ`, 900);
     $("summaryOut").textContent = txt;
   } catch (e) { $("summaryOut").textContent = e.message; }
 }
@@ -416,7 +474,7 @@ $("biz").addEventListener("input", () => store.set("biz", $("biz").value));
 window.addEventListener("beforeunload", cleanup);
 
 ["dgKey","anKey","model","dgEn","dgBg"].forEach(k => { const v = store.get(k); if (v) $(k).value = v; });
-$("brand").value = store.get("brand","stratford"); $("biz").value = store.get("biz");
+$("brand").value = store.get("brand","poveche"); $("biz").value = store.get("biz");
 render();
 }
 </script>
