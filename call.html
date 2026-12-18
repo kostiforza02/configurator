@@ -46,6 +46,7 @@ main{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:14px;p
 dialog{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:12px;max-width:640px;width:92vw}
 dialog label{display:block;font-size:13px;color:var(--soft);margin:10px 0 4px}
 dialog input,dialog select{width:100%}
+dialog a{color:var(--me)}
 #summaryOut{white-space:pre-wrap;font-size:14px;max-height:50vh;overflow:auto}
 .learn{margin-top:14px;max-height:40vh;overflow:auto}
 .lesson span{flex:1}
@@ -103,9 +104,11 @@ dialog input,dialog select{width:100%}
 
 <dialog id="settings">
   <h2 style="margin-top:0">Настройки</h2>
-  <p class="status">Ключовете се пазят само в този браузър (localStorage) и се пращат директно към Deepgram и Anthropic. Не ползвай страницата на чужд компютър.</p>
-  <label for="dgKey">Deepgram API ключ</label><input id="dgKey" type="password" autocomplete="off">
-  <label for="anKey">Anthropic API ключ</label><input id="anKey" type="password" autocomplete="off">
+  <p class="status">Попълва се веднъж. Всичко се пази само в този браузър, а ключовете се пращат директно към Deepgram и Anthropic. Не ползвай страницата на чужд компютър.</p>
+  <label for="name">Твоето име (с него те представя асистентът)</label><input id="name" maxlength="40" autocomplete="off" placeholder="Мария">
+  <label for="nameEn">Името ти на английски (само за Stratford)</label><input id="nameEn" maxlength="40" autocomplete="off" placeholder="Maria">
+  <label for="dgKey">Deepgram API ключ (<a href="https://console.deepgram.com" target="_blank" rel="noopener">вземи оттук</a>)</label><input id="dgKey" type="password" autocomplete="off">
+  <label for="anKey">Anthropic API ключ (<a href="https://platform.claude.com" target="_blank" rel="noopener">вземи оттук</a>)</label><input id="anKey" type="password" autocomplete="off">
   <label for="model">Claude модел за подсказки</label><input id="model" value="claude-sonnet-5-5">
   <label for="dgEn">Deepgram модел за английски</label><input id="dgEn" value="nova-3">
   <label for="dgBg">Deepgram модел за български</label><input id="dgBg" value="nova-2">
@@ -167,14 +170,13 @@ Maintenance: “We keep it running, keep it safe, and if you want a price or a p
 Doing it yourself: “You take the site and pay a host of your choice. You owe us nothing.”
 Free: “We build it for free because we want you to see how we work. You only pay if you want us to look after it.”`,
     disclose: "Кажи в началото: “Just so you know, I use a tool that transcribes my calls so I can take notes.”",
-    rep: "Konstantin",
     seen: "I was looking at your business on Google and noticed something. ",
     start: {
       allow: "hi hello yes yeah yep ok okay sure go on ahead fire away what what's whats is it this about do you want i'm im listening speaking me said how many times can have a minute seconds then well please that's fine right regarding",
       go: /\b(yes|yeah|yep|ok|okay|sure|go on|go ahead|fire away|listening|what)\b/i,
       topic: /\bwhat\b|\babout\b|regarding/i,
       rush: /how many times|i said/i,
-      intro: "It's Konstantin from Stratford Digital. ", sorry: "Fair enough, straight to it. ",
+      intro: "It's {rep} from Stratford Digital. ", sorry: "Fair enough, straight to it. ",
       reason: "We build websites for local businesses, and the build itself is free. ",
       ask: "When someone looks you up on Google, what do they find at the moment?", askNoSite: "How do new customers tend to find you?",
       fact: (n, noSite) => n && noSite ? `I saw you've got ${n} reviews but no website. ` : noSite ? "I saw you don't have a website. " : n ? `I saw you've got ${n} reviews. ` : ""
@@ -182,7 +184,7 @@ Free: “We build it for free because we want you to see how we work. You only p
     contract: "",
     offer: "That's why I'm calling. We build you a site, and the build is free. If you'd like us to look after it, that's £50 a month. If not, you host it yourself. Shall I send the contract over for you to read?",
     offerNew: "That's why I'm calling. We build you a new site where someone who's never heard of you can see straight away what you offer and how to get in touch. The build is free. If you'd like us to look after it, that's £50 a month. If not, you host it yourself. Shall I send the contract over for you to read?",
-    opener: "Hi, is that [Name]? It's Konstantin from Stratford Digital. We haven't spoken before, so this is a cold call, I'm afraid. {seen}Could I take thirty seconds to explain, and then you can tell me if it's any use?",
+    opener: "Hi, is that [Name]? It's {rep} from Stratford Digital. We haven't spoken before, so this is a cold call, I'm afraid. {seen}Could I take thirty seconds to explain, and then you can tell me if it's any use?",
     kb: `Company: Stratford Digital (stratford.digital), small team based in the EU, works with registered UK businesses (Ltd, LLP, PLC).
 Main offer: we build the website for FREE (up to 5 pages, mobile-first, services, photos, reviews, contact form, basic SEO).
 After the build the client chooses: host it themselves and owe us nothing, OR we host and maintain it for £50/month (hosting, security, backups, small updates, cancel any time). Domain and site are always the client's.
@@ -241,26 +243,25 @@ SALES REP: There isn't one. We earn from the £50 a month if you choose it. If y
   poveche: {
     lang: "bg", out: "Bulgarian",
     banned: "„Разбирам напълно“, „Чудесен въпрос“, „Абсолютно“",
-    tone: "Always address the client with „Вие“, even if they say „ти“. Never mix the two. Talk like a Bulgarian small-business person on the phone: simple everyday words, the way people really speak. Never translate English phrases. Avoid „звучи, сякаш“, „благодаря, че ми казахте“, „в момента“, „местни бизнеси“, „изработката е безплатна“. Do not guess the client's gender: avoid „прав сте“, „сигурен ли сте“.",
+    tone: "Always address the client with „Вие“, even if they say „ти“. Never mix the two. Talk like a Bulgarian small-business person on the phone: simple everyday words, the way people really speak. Never translate English phrases. Avoid „звучи, сякаш“, „благодаря, че ми казахте“, „в момента“, „местни бизнеси“, „изработката е безплатна“. Do not show the client's or the rep's gender: avoid „прав сте“, „сигурен ли сте“.",
     examples: `Хостинг: „Сайтът трябва да стои някъде в интернет, все едно наемате магазин. Хостингът е наемът.“
 Поддръжка: „Гледаме сайтът да си работи и ако искате да смените цена или снимка, ние го оправяме.“
 Да го поддържа сам: „Взимате си сайта и си плащате хостинга, при когото решите. На нас не ни дължите нищо.“
 Без пари за изработката: „Още набираме клиенти и ни трябват готови сайтове, които да показваме. Затова не взимаме пари за изработката.“`,
     disclose: "Кажи в началото: „Само да кажа, че ползвам програма, която записва бележки от разговора.“",
-    rep: "Константин",
     seen: "Попаднах на Вас в Google. ",
     start: {
       allow: "ало alo здравейте здрасти добър ден да ами добре слушам слушаме слушам ви те кажете кажи кажа казвай казвайте казвам казах може разбира се ок окей давай давайте айде хайде аз съм за какво става въпрос дума е по какъв повод искате предлагате има колко пъти ти ми нали вече моля имате половин минута заповядайте",
       go: /(^|[^а-я])(да|добре|слушам|слушаме|кажете|кажи|казвай|казвайте|може|ок|окей|давай|давайте|айде|хайде|заповядайте|какво|повод)(?![а-я])/i,
       topic: /какво|повод/i,
       rush: /колко пъти|казах|казвам/i,
-      intro: "Константин се казвам, от Poveche Digital. ", sorry: "Имате право, казвам направо. ",
+      intro: "{rep} се казвам, от Poveche Digital. ", sorry: "Имате право, казвам направо. ",
       reason: "Правим сайтове за фирми като Вашата и за изработката не взимаме пари. ",
       ask: "Как Ви намират новите клиенти?", askNoSite: "Как Ви намират новите клиенти?",
       fact: (n, noSite) => n && noSite ? `Гледам, имате ${n} отзива в Google, а сайт не открих. ` : noSite ? "Погледнах Ви в Google и сайт не открих. " : n ? `Гледам, имате ${n} отзива в Google. ` : ""
     },
     contract: "",
-    opener: "Здравейте, [Име]? Константин се казвам, звъня Ви от Poveche Digital. Не се познаваме. {seen}Имате ли една минутка да Ви кажа защо Ви търся?",
+    opener: "Здравейте, [Име]? {rep} се казвам, звъня Ви от Poveche Digital. Не се познаваме. {seen}Имате ли една минутка да Ви кажа защо Ви търся?",
     // Fixed offers: the code adds them itself after two questions, so the price and the ask are never left out.
     offer: "Затова Ви звъня. Правим Ви сайт и за изработката не плащате нищо. Ако искате ние да го поддържаме, е 60 евро на месец. Ако не, си го поддържате сами. Да Ви пратя ли договора, да го погледнете?",
     offerNew: "Затова Ви звъня. Правим Ви нов сайт, на който и човек, който чува за Вас за пръв път, веднага да види какво предлагате и как да се свърже с Вас. За изработката не плащате нищо. Ако искате ние да го поддържаме, е 60 евро на месец. Ако не, си го поддържате сами. Да Ви пратя ли договора, да го погледнете?",
@@ -322,6 +323,8 @@ SALES REP: Няма уловка. Изкарваме от поддръжката
 let turns = [], interim = { me:"", cl:"" }, sockets = [], recorders = [], streams = [], keepAlive = null;
 let tips = [], moves = [], usedLessons = new Set(), tipTimer = null, tipBusy = false, running = false, startedAt = null;
 
+// The name of whoever uses this copy; the English one is optional.
+function repName(){ return (brand().lang !== "bg" && store.get("nameEn")) || store.get("name"); }
 function brand(){ return BRANDS[$("brand").value]; }
 function setStatus(t, live=false){ $("statusText").textContent = t; $("live").classList.toggle("live", live); }
 
@@ -346,6 +349,8 @@ function addTurn(who, text){
 /* ---------- Claude tips ---------- */
 function scheduleTip(){ clearTimeout(tipTimer); tipTimer = setTimeout(() => getTip(), 700); }
 
+const SETTINGS = ["name","nameEn","dgKey","anKey","model","dgEn","dgBg"];
+const ready = () => ["name","dgKey","anKey"].every(k => store.get(k));
 const DEFAULT_MODEL = "claude-sonnet-5-5";
 function claudeRequest(system, user, maxTokens, stream){
   const key = store.get("anKey");
@@ -459,7 +464,7 @@ How a great salesperson talks:
 
 Rules that nothing overrides, including lessons:
 - Truth. A fact about the client comes only from the Business field or from the client's own words in this call. Never claim to have seen missing photos, prices, reviews or anything else that is not written there.
-- The rep's name is ${b.rep}. Introduce him once per call. Never use another name, placeholders or square brackets.
+- The rep's name is ${repName()}. Introduce the rep once per call. Never use another name, placeholders or square brackets.
 - No meetings, video calls or demos. No paid extras unless the client asks. If the client asks whether we sell anything else, whether this is a machine or whether the call is transcribed, tell the truth.
 - Refusals. These are NOT a "no": a question, a worry, a hesitation, "no time", "not now", "not a priority", "I don't know", and any answer to a question the rep has just asked, even a negative one. A clear "no" refuses the call or the offer itself. After the first clear "no": agree calmly and try one hook question. After the second: thank them and end. A request not to be called again ends the call at once, with no hook.
 - When you end the call, use the second_no or stop line exactly as written. METHOD none is only for these two.
@@ -479,7 +484,7 @@ WHY: max 10 words in Bulgarian explaining the move`;
 }
 
 // The opening line. It says we looked at the profile only when the Business field shows that we did.
-const openerLine = () => brand().opener.replace("{seen}", $("biz").value.trim() ? brand().seen : "");
+const openerLine = () => brand().opener.replace("{rep}", repName).replace("{seen}", $("biz").value.trim() ? brand().seen : "");
 
 // The first steps never go to Claude: greeting -> opening line, "go ahead" -> reason and question.
 // Returns null when the client says anything else, so Claude answers it.
@@ -500,7 +505,7 @@ function readyTip(){
   if (!s.go.test(last.text)) return null;
   const biz = $("biz").value, noSite = /няма\s+сайт|no\s+(web)?site/i.test(biz), n = +(biz.match(/(\d+)\s*(отзив|review)/i)?.[1] || 0);
   return { stage: "discovery", method: "blount", why: "Даде ти думата: причината и въпросът.",
-    say: (s.rush.test(last.text) ? s.sorry : "") + (introduced ? "" : s.intro) + s.fact(n > 1 ? n : 0, noSite) + s.reason + (noSite ? s.askNoSite : s.ask) };
+    say: (s.rush.test(last.text) ? s.sorry : "") + (introduced ? "" : s.intro.replace("{rep}", repName)) + s.fact(n > 1 ? n : 0, noSite) + s.reason + (noSite ? s.askNoSite : s.ask) };
 }
 
 // After the closing line a polite answer ends the call; a real question still gets an answer.
@@ -519,12 +524,12 @@ async function getTip(simpler = false){
     renderHistory(true); $("simplerBtn").disabled = true;
     return;
   }
-  const ready = simpler === true ? null : readyTip();
-  if (ready?.keep) return;
-  if (ready) {
+  const fixed = simpler === true ? null : readyTip();
+  if (fixed?.keep) return;
+  if (fixed) {
     readyTurn = turns.at(-1);
-    tips.push(ready.say); moves.push(ready.method);
-    showTip({ objection: "", ...ready }); renderHistory(); $("simplerBtn").disabled = false;
+    tips.push(fixed.say); moves.push(fixed.method);
+    showTip({ objection: "", ...fixed }); renderHistory(); $("simplerBtn").disabled = false;
     return;
   }
   tipBusy = true; $("simplerBtn").disabled = true;
@@ -612,7 +617,7 @@ function openStream(stream, who){
 }
 
 async function start(){
-  if (!store.get("dgKey") || !store.get("anKey")) { $("settings").showModal(); return; }
+  if (!ready()) { $("settings").showModal(); return; }
   if (!window.MediaRecorder) { alertBox("Този браузър не поддържа запис. Ползвай Chrome."); return; }
   if (!$("biz").value.trim() && !confirm("Полето „Бизнес“ е празно, затова асистентът няма да може да каже нищо конкретно за клиента.\n\nДа започна ли въпреки това?")) { $("biz").focus(); return; }
   turns = []; tips = []; moves = []; usedLessons.clear(); interim = { me:"", cl:"" }; render(); renderHistory(); $("simplerBtn").disabled = true;
@@ -816,7 +821,7 @@ $("askBtn").addEventListener("click", () => { const v = $("manual").value; if (v
 $("simplerBtn").addEventListener("click", () => getTip(true));
 $("manual").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); $("askBtn").click(); } });
 $("setBtn").addEventListener("click", () => $("settings").showModal());
-$("saveSet").addEventListener("click", () => { ["dgKey","anKey","model","dgEn","dgBg"].forEach(k => store.set(k, $(k).value.trim())); $("settings").close(); });
+$("saveSet").addEventListener("click", () => { SETTINGS.forEach(k => store.set(k, $(k).value.trim())); $("settings").close(); });
 $("closeSum").addEventListener("click", () => $("summary").close());
 $("copySum").addEventListener("click", () => navigator.clipboard.writeText($("summaryOut").textContent).catch(()=>{}));
 $("copyTr").addEventListener("click", () => navigator.clipboard.writeText(transcriptText()).catch(()=>{}));
@@ -832,9 +837,10 @@ window.addEventListener("beforeunload", cleanup);
 
 // One-time move from the old default model to the new one.
 if (!store.get("modelMoved")) { if (store.get("model") === "claude-haiku-5-5") store.set("model", DEFAULT_MODEL); store.set("modelMoved", "1"); }
-["dgKey","anKey","model","dgEn","dgBg"].forEach(k => { const v = store.get(k); if (v) $(k).value = v; });
+SETTINGS.forEach(k => { const v = store.get(k); if (v) $(k).value = v; });
 $("brand").value = store.get("brand","poveche"); $("biz").value = store.get("biz");
 render();
+if (!ready()) $("settings").showModal(); // first start: name and keys
 }
 </script>
 </body>
