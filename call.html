@@ -92,7 +92,7 @@ dialog a{color:var(--me)}
         <button id="simplerBtn" disabled>По-просто</button>
       </div>
       <div id="tags"></div>
-      <div id="tipText">Натисни „Старт“. Избери таба с телефона (напр. JustCall) и отметни „Сподели аудиото на таба“.</div>
+      <div id="tipText">Натисни „Старт“. Избери „Целият екран“ и включи звука от системата. Ако звъниш от таб в Chrome, избери него.</div>
       <p id="tipWhy" class="status" style="margin:8px 0 0"></p>
     </div>
     <div class="card" style="flex:1;display:flex;flex-direction:column;min-height:0">
@@ -247,7 +247,7 @@ SALES REP: There isn't one. We earn from the £50 a month if you choose it. If y
     examples: `Хостинг: „Сайтът трябва да стои някъде в интернет, все едно наемате магазин. Хостингът е наемът.“
 Поддръжка: „Гледаме сайтът да си работи и ако искате да смените цена или снимка, ние го оправяме.“
 Да го поддържа сам: „Взимате си сайта и си плащате хостинга, при когото решите. На нас не ни дължите нищо.“
-Без пари за изработката: „Още набираме клиенти и ни трябват готови сайтове, които да показваме. Затова не взимаме пари за изработката.“`,
+Защо е безплатно: „Днес хората първо търсят в телефона. Много добри фирми губят клиенти само защото не ги намират там. Искаме да им помогнем да влязат онлайн, без да плащат хиляди в началото. Ако после искате и поддръжка, от това печелим ние.“`,
     disclose: "Кажи в началото: „Само да кажа, че ползвам програма, която записва бележки от разговора.“",
     seen: "Попаднах на Вас в Google. ",
     start: {
@@ -283,8 +283,9 @@ SALES REP: There isn't one. We earn from the £50 a month if you choose it. If y
 ВДИГА СЛУЖИТЕЛ: „Искам да Ви помоля нещо. Кой при Вас се занимава със сайта и рекламата, и кога да го хвана?“
 ВЪЗРАЖЕНИЯ
 - Не ме интересува: „Разбирам Ви. Само да Ви питам: имате си достатъчно работа или просто сайт не Ви трябва сега?“
+- Защо е безплатно, защо го правите: „Днес хората първо търсят в телефона. Много добри фирми губят клиенти само защото не ги намират там. Искаме да им помогнем да влязат онлайн, без да плащат хиляди в началото. Ако после искате и поддръжка, от това печелим ние.“
 - Къде е уловката: „Няма уловка. Изкарваме от поддръжката, ако решите да я ползвате. Ако не, сайтът си е Ваш и нищо не ни дължите.“
-- Имам си сайт: „Добре, значи имате основа. А идват ли Ви нови хора от него, или звънят главно познати?“
+- Имам си сайт: „Вие вече сте онлайн. Въпросът е дали сайтът Ви води клиенти, или просто си стои. С това можем да помогнем. Идват ли Ви нови хора от него?“
 - Facebook ми стига: „Щом върши работа, добре. Само че който не Ви знае, търси в Google, а там Ви няма.“ (само ако в Business пише, че няма сайт)
 - Пратете имейл: „Пращам Ви един наш сайт за пример и договора, да са Ви на едно място. На кой имейл?“
 - Нямам време: „Затова няма да Ви губя времето със срещи. Пращам договора, Вие го гледате, когато Ви е удобно. На кой имейл?“
@@ -303,6 +304,7 @@ SALES REP: There isn't one. We earn from the £50 a month if you choose it. If y
 - not_now втори път -> blount: „Добре, няма да Ви убеждавам. Да Ви пратя ли само един сайт за пример, да го имате?“
 - one_word („Скъпо“, „Сложно“) -> voss: „Кое Ви се вижда скъпо?“
 - problem (сам се оплаква от нещо) -> voss: повтори го с негови думи и мини към офертата.
+- why_free („Защо е безплатно?“, „Защо го правите?“) -> belfort, кажи го цялото: „Днес хората първо търсят в телефона. Много добри фирми губят клиенти само защото не ги намират там. Искаме да им помогнем да влязат онлайн, без да плащат хиляди в началото. Ако после искате и поддръжка, от това печелим ние.“
 - price (пита за цена или срок) -> belfort: „За изработката не плащате нищо. Ако искате ние да го поддържаме, е 60 евро на месец.“
 - hesitant (харесва му, но се чуди) -> belfort: „Какво Ви притеснява: парите, самият сайт или че не ни познавате?“
 - burned (вече са го излъгали) -> voss: „Значи сте дали пари и са Ви оставили. Затова тук не плащате за изработката и всичко е в договора.“
@@ -422,7 +424,7 @@ function callState(){
 }
 
 // In the offer phase the code finishes the line: the model's summary without questions, then the fixed offer.
-const ANSWER_FIRST = ["tense", "reflex", "price", "yes", "burned", "hesitant", "second_no", "stop"];
+const ANSWER_FIRST = ["tense", "reflex", "price", "why_free", "yes", "burned", "hesitant", "second_no", "stop"];
 function withOffer(tip){
   if (!tip.say || ANSWER_FIRST.includes(tip.signal.toLowerCase())) return tip;
   const b = brand(), said = $("biz").value + " " + turns.filter(t => t.who === "cl").map(t => t.text).join(" ");
@@ -476,7 +478,7 @@ Reply in exactly these eight lines, plain text, no quotation marks around the li
 THINK: max 25 words in English: what the client wants to hear now, what we already know, the shortest next step
 STAGE: one of opening|discovery|offer|objection|close|other
 OBJECTION: short label in Bulgarian, or empty
-SIGNAL: one of go_ahead|tense|reflex|satisfied|dont_know|wants_answer|not_now|one_word|problem|price|hesitant|burned|yes|second_no|stop|neutral
+SIGNAL: one of go_ahead|tense|reflex|satisfied|dont_know|wants_answer|not_now|one_word|problem|price|why_free|hesitant|burned|yes|second_no|stop|neutral
 METHOD: one of voss|blount|braun|belfort|none
 LESSON: number of the lesson you used, or empty
 SAY: the rep's next line, one single line, only the words said out loud, only in ${b.out}
@@ -626,7 +628,7 @@ async function start(){
     setStatus("Разреши микрофона…");
     const mic = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
     streams.push(mic);
-    setStatus("Избери таба с телефона и отметни аудиото…");
+    setStatus("Избери „Целият екран“ и включи звука от системата…");
     const tab = await navigator.mediaDevices.getDisplayMedia({ video: true, audio: true });
     streams.push(tab);
     tab.getVideoTracks().forEach(t => t.stop());
@@ -634,7 +636,7 @@ async function start(){
     running = true; startedAt = new Date();
     await openStream(mic, "me");
     if (tabAudio.length) await openStream(new MediaStream(tabAudio), "cl");
-    else alertBox("Не е споделено аудио от таба, затова чувам само теб. Пусни отново и отметни „Сподели аудиото на таба“, или пиши репликите на клиента в пробния режим.");
+    else alertBox("Не е споделен звук, затова чувам само теб. Пусни отново, избери „Целият екран“ и включи звука от системата, или пиши репликите на клиента в пробния режим.");
     keepAlive = setInterval(() => sockets.forEach(ws => ws.readyState === 1 && ws.send(JSON.stringify({ type: "KeepAlive" }))), 8000);
     $("stopBtn").disabled = false;
     $("disclose").hidden = false; $("disclose").textContent = brand().disclose;
