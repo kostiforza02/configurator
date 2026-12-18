@@ -356,6 +356,8 @@ Rules:
 - First "no" or brush-off: agree calmly, then one hook question from the objections list. Second "no": thank them and end the call warmly. If they ask not to be called again: confirm removal, apologise and stop, with no hook.
 - A question, a worry or a hesitation is not a "no". Count only clear refusals.
 - voss and one_word lines may be very short. Do not add an offer to them; the silence does the work.
+- SAY is one single line with only the words the rep says out loud, in ${b.out} only. No drafts, corrections, notes or square brackets, and no words from any other language.
+- METHOD none is only for second_no and stop. At the start of the call (the client has just answered), use the OPENING step.
 - Never read square brackets aloud. Use a fact only if it is in the Business field or the conversation; otherwise leave it out.
 - If the client asks whether we sell anything else, or whether they are talking to a machine or being transcribed, answer truthfully.
 - Never start with filler such as ${b.banned}. No lists, no formal words, no technical words.
@@ -400,7 +402,7 @@ function parseTip(txt){
   for (const line of txt.split("\n")) {
     const m = line.match(/^\s*(STAGE|OBJECTION|SIGNAL|METHOD|SAY|WHY)\s*:\s*(.*)$/i);
     if (m) { cur = m[1].toLowerCase(); tip[cur] = m[2].trim(); }
-    else if (cur === "say" && line.trim()) tip.say += " " + line.trim();
+    else if (cur === "say" && !tip.say && line.trim()) tip.say = line.trim(); // SAY is one line; ignore any extra lines
   }
   if (!cur && txt.trim() && !/^\s*[A-Z]{1,9}:?$/.test(txt.trim())) tip.say = txt.trim();
   return tip;
