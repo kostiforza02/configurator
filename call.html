@@ -230,6 +230,7 @@ OBJECTIONS
 - wants_answer ("You tell me", "So what are you saying?", "And?") -> belfort: answer straight away in this line and move to the offer. "Put simply, I'd like to build you a site where people can see your services, photos and phone number. The build is free, looking after it is £50 a month, or you host it yourself. Shall I send the contract over for you to read?"
 - not_now (no time, busy, "Not right now", "It's not a priority", "Maybe later", "We've got enough work") -> belfort: don't lose the lead, offer to email a sample version of their own website within the hour. The program writes this line itself.
 - not_now again, after the sample version was offered -> none: "No problem. If you change your mind, ring me on this number. Thanks for your time."
+- clarify (didn't follow what we asked or said: "What do you mean?", "How so?") -> belfort: say it again in simpler words and stop. No offer, price or contract.
 - price (asks about price or timing) -> belfort: answer straight away, calmly. "The build is free. Looking after it is £50 a month, or you host it yourself."
 - hesitant (likes it but wavers, "I'll bear it in mind") -> belfort: find the doubt. "Does the idea itself appeal? Then what's holding you back, the terms or the fact you don't know us yet?"
 - burned (let down before) -> voss: name it and ask. "Sounds like you paid someone and were left on your own. What happened?"
@@ -262,7 +263,7 @@ SALES REP: There isn't one. We earn from the £50 a month if you choose it. If y
       rush: /колко пъти|казах|казвам/i,
       intro: "{rep} се казвам, от Poveche Digital. ", sorry: "Имате право, казвам направо. ",
       reason: "Правим сайтове за фирми като Вашата и за изработката не взимаме пари. ",
-      ask: "Как Ви намират новите клиенти?", askNoSite: "Как Ви намират новите клиенти?",
+      ask: "Хората повече с препоръки ли идват при Вас, или Ви намират и в интернет?", askNoSite: "Хората повече с препоръки ли идват при Вас, или Ви намират и в интернет?",
       fact: (n, noSite) => n && noSite ? `Гледам, имате ${n} отзива в Google, а сайт не открих. ` : noSite ? "Погледнах Ви в Google и сайт не открих. " : n ? `Гледам, имате ${n} отзива в Google. ` : ""
     },
     contract: "",
@@ -284,7 +285,7 @@ SALES REP: There isn't one. We earn from the £50 a month if you choose it. If y
 Честност: казвай „за изработката не плащате нищо“, никога „всичко е безплатно“, и винаги заедно с 60-те евро. Не обещавай резултати и първо място в Google. Не измисляй клиенти, числа и срокове.`,
     script: `ОТВАРЯНЕ, когато току-що са вдигнали: кой си, че не се познавате, и молба за минутка.
 ПРИЧИНА, когато дадат думата: „Гледам, [верен факт от полето Business]. Правим сайтове за фирми като Вашата и за изработката не взимаме пари.“
-ВЪПРОС: „Как Ви намират новите клиенти?“ или „Ако някой Ви потърси в Google, какво излиза?“
+ВЪПРОС: „Хората повече с препоръки ли идват при Вас, или Ви намират и в интернет?“ или „Ако някой Ви потърси в Google, какво излиза?“
 ОЩЕ ЕДИН ВЪПРОС, не повече: „Само Facebook ли?“, „И като не вдигнете, какво става, звънят ли пак?“
 ОФЕРТА: „Затова Ви звъня. Правим Ви сайт и за изработката не плащате нищо. Ако искате ние да го поддържаме, е 60 евро на месец. Ако не, си го поддържате сами. Да Ви пратя ли договора, да го погледнете?“
 СЛЕД „ДА“, по един въпрос наведнъж: „На кой имейл?“; „На кое име или фирма да го напиша?“; „Поддръжката ние ли да я поемем за 60 евро на месец, или Вие?“
@@ -315,6 +316,7 @@ SALES REP: There isn't one. We earn from the £50 a month if you choose it. If y
 - one_word („Скъпо“, „Сложно“) -> voss: „Кое Ви се вижда скъпо?“
 - problem (сам се оплаква от нещо) -> voss: повтори го с негови думи и мини към офертата.
 - why_free („Защо е безплатно?“, „Защо го правите?“) -> belfort, кажи го цялото: „Днес хората първо търсят в телефона. Много добри фирми губят клиенти само защото не ги намират там. Искаме да им помогнем да влязат онлайн, без да плащат хиляди в началото. Ако после искате и поддръжка, от това печелим ние.“
+- clarify (не е разбрал какво го питаме или какво казваме: „Какво имате предвид?“, „Как така?“) -> belfort: обясняваш го с по-прости думи и спираш. Без оферта, цена и договор.
 - price (пита за цена или срок) -> belfort: „За изработката не плащате нищо. Ако искате ние да го поддържаме, е 60 евро на месец.“
 - hesitant (харесва му, но се чуди) -> belfort: „Какво Ви притеснява: парите, самият сайт или че не ни познавате?“
 - burned (вече са го излъгали) -> voss: „Значи сте дали пари и са Ви оставили. Затова тук не плащате за изработката и всичко е в договора.“
@@ -322,8 +324,12 @@ SALES REP: There isn't one. We earn from the £50 a month if you choose it. If y
 - second_no (второ „не“) -> none: „Добре, няма да Ви занимавам повече. Приятен ден!“
 - stop („Не ми звънете повече“) -> none: „Добре, махам Ви от списъка. Извинете за безпокойството.“`,
     flow: `(Business: няма сайт)
+CLIENT: Как така не взимате пари и какво имате предвид с въпроса за клиентите?
+SALES REP: Сайта го правим без пари, а печелим от поддръжката, ако после я поискате. А за клиентите питам просто дали идват, защото някой Ви е препоръчал, или защото са Ви намерили в интернет.
+
+(Business: няма сайт)
 CLIENT: Ами не знам, не съм гледал.
-SALES REP: Кой ли се търси сам. Аз погледнах и сайт не открих. Как Ви намират новите клиенти?
+SALES REP: Кой ли се търси сам. Аз погледнах и сайт не открих. Хората повече с препоръки ли идват при Вас, или Ви намират и в интернет?
 CLIENT: От познати, с препоръки.
 SALES REP: Значи Ви препоръчват, човекът отваря Google и не вижда нито цени, нито снимки. Затова Ви звъня. Правим Ви сайт и за изработката не плащате нищо. Ако искате ние да го поддържаме, е 60 евро на месец. Ако не, си го поддържате сами. Да Ви пратя ли договора, да го погледнете?
 CLIENT: Е, как така без пари? Къде е уловката?
@@ -411,11 +417,15 @@ async function claudeStream(system, user, maxTokens, onText){
   return full;
 }
 
-function convo(n=14){ return turns.slice(-n).map(t => (t.who==="me"?"SALES REP: ":"CLIENT: ") + t.text).join("\n"); }
+// The microphone also hears the room before the client picks up; only words that introduce the rep count.
+const INTRO = /казвам|обажда|диджит|дигит|digital|stratford|стратфорд/i;
+const callTurns = () => turns.slice(Math.max(0, turns.findIndex((t, i) => t.who === "cl" || (INTRO.test(t.text) && turns[i+1]?.who !== "me"))));
+
+function convo(n=14){ return callTurns().slice(-n).map(t => (t.who==="me"?"SALES REP: ":"CLIENT: ") + t.text).join("\n"); }
 
 const FREE = /безплатн|не (взимаме пари|плащате)|\bfree\b/i;
 // The suggested lines, not the speech-to-text of the rep: those have reliable question marks and numbers.
-const repLines = () => tips.length ? tips : turns.filter(t => t.who === "me").map(t => t.text);
+const repLines = () => tips.length ? tips : callTurns().filter(t => t.who === "me").map(t => t.text);
 
 const EXAMPLE = /пратя примерен вариант|send you a sample version/i;
 // Who leads: "example" once a busy client was offered a demo by email, "ask" while we still learn about the client, "offer" after two questions, "close" once the price is out.
@@ -429,7 +439,7 @@ function phase(){
 function callState(){
   const asked = repLines().join(" ").match(/[^.!?…]+\?/g)?.map(q => q.trim()) || [];
   return (asked.length ? "\n\nAlready asked, never ask these again in any wording:\n- " + asked.join("\n- ") : "") + "\n\n" + {
-    ask: "You may still ask one question about the client. If they already described their situation or asked what you want, make the offer now.",
+    ask: "You may still ask one question about the client. If they already described their situation or asked what you want, make the offer now. If they asked anything else, only answer it.",
     example: `The client is busy and we offered to email a sample version of their own website. No offer, no contract, no questions about them. If they said the email, say exactly: "${brand().example.done}" If they agreed without saying it, ask only which email. If they asked something, answer it. If they refused again, say goodbye warmly.`,
     offer: "STOP ASKING. You take the lead now. In SAY write only one short sentence, max 15 words, that sums up what the client told you, with no question. The program adds the offer right after it. Only if the client refused, is angry or asked a direct question, answer that instead.",
     close: "The offer is out and you lead the call to its end. No more questions about their situation. Answer what they said in one or two sentences, then ask for the email or the next contract detail."
@@ -444,7 +454,7 @@ function withExample(tip){
 }
 
 // In the offer phase the code finishes the line: the model's summary without questions, then the fixed offer.
-const ANSWER_FIRST = ["tense", "reflex", "price", "why_free", "yes", "burned", "hesitant", "not_now", "second_no", "stop"];
+const ANSWER_FIRST = ["tense", "reflex", "price", "why_free", "clarify", "yes", "burned", "hesitant", "not_now", "second_no", "stop"];
 function withOffer(tip){
   if (!tip.say || ANSWER_FIRST.includes(tip.signal.toLowerCase())) return tip;
   const b = brand(), said = $("biz").value + " " + turns.filter(t => t.who === "cl").map(t => t.text).join(" ");
@@ -474,7 +484,8 @@ ${b.flow}
 ${learnedText()}
 
 How a great salesperson talks:
-- Answers first. When the client asks something, the answer is in this very line. Never "I'll tell you if you're interested", never an answer put off for later.
+- Answers first. When the client asks something, the answer is in this very line. Never "I'll tell you if you're interested", never an answer put off for later. If they ask two things, answer both, in their order, one short sentence each.
+- An answer is only an answer. Do not add the offer, the price or the contract to it, unless that is what they asked about. The offer comes in your next line.
 - Asks each thing once. After "I don't know" he gives the answer himself and moves on.
 - Asks at most two questions about the client's situation, then takes the lead: makes the offer built on their own words and steers every next line to the contract.
 - Every line takes the call one step forward. No empty apologies, no comments about the conversation itself.
@@ -498,7 +509,7 @@ Reply in exactly these eight lines, plain text, no quotation marks around the li
 THINK: max 25 words in English: what the client wants to hear now, what we already know, the shortest next step
 STAGE: one of opening|discovery|offer|objection|close|other
 OBJECTION: short label in Bulgarian, or empty
-SIGNAL: one of go_ahead|tense|reflex|satisfied|dont_know|wants_answer|not_now|one_word|problem|price|why_free|hesitant|burned|yes|second_no|stop|neutral
+SIGNAL: one of go_ahead|tense|reflex|satisfied|dont_know|wants_answer|not_now|one_word|problem|price|why_free|clarify|hesitant|burned|yes|second_no|stop|neutral
 METHOD: one of voss|blount|braun|belfort|none
 LESSON: number of the lesson you used, or empty
 SAY: the rep's next line, one single line, only the words said out loud, only in ${b.out}
