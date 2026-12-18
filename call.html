@@ -184,7 +184,7 @@ Free: “We build it for free because we want you to see how we work. You only p
     contract: "",
     example: {
       ok: "I understand. ", why: "I understand, so very briefly: we build websites for local businesses, and the build itself is free. ",
-      ask: "Can I still send you a ready example within the hour, so you can see how it might look for you? What's the best email for it?",
+      ask: "Can I still send you a sample version of your own website within the hour, so you can see how it might look? What's the best email for it?",
       done: "Got it. You'll have it within the hour. If you've any questions, ring me on this same number or write to us at stratford.digital. Thanks for your time!"
     },
     offer: "That's why I'm calling. We build you a site, and the build is free. If you'd like us to look after it, that's £50 a month. If not, you host it yourself. Shall I send the contract over for you to read?",
@@ -194,7 +194,7 @@ Free: “We build it for free because we want you to see how we work. You only p
 Main offer: we build the website for FREE (up to 5 pages, mobile-first, services, photos, reviews, contact form, basic SEO).
 After the build the client chooses: host it themselves and owe us nothing, OR we host and maintain it for £50/month (hosting, security, backups, small updates, cancel any time). Domain and site are always the client's.
 Why free: we are building up clients and examples. We earn from the £50/month if they choose it.
-Process: NO meetings. Within 1 hour of the call we send one email with the contract and an example site, they read it and sign it, and the site is ready 5–10 working days after signing. After signing we need: logo, 5–10 photos, services with prices, opening hours, area. Feedback call about a month later.
+Process: NO meetings. Within 1 hour of the call we send one email with the contract and a sample version of the client's own website (a demo with their name, services and public details, to the stratford.digital standard; not the finished site), they read it and sign it, and the site is ready 5–10 working days after signing. After signing we need: logo, 5–10 photos, services with prices, opening hours, area. Feedback call about a month later.
 Paid services, only if the client asks about them or asks whether we sell anything else: booking upgrade (from £1,049 as a full Booking-First site), AI assistant for site/Instagram/WhatsApp, SEO & Google Business Profile work, ads management £299/month plus their own ad budget, Business Tool from £1,799, Online Shop from £1,599.
 Honesty: say "the build is free", never "everything is free", and always give the £50 option with it. Never promise rankings or results. Never invent clients, numbers or deadlines. If asked where we are, say we are a small team based in the EU and they can look us up at stratford.digital.`,
     script: `OPENING, when they have just answered: who we are, that it is a cold call, ask for thirty seconds.
@@ -204,19 +204,19 @@ DIG, two questions at most: repeat their last words as a question ("Just Faceboo
 OFFER: "Here's the idea. We build you a site with your services, photos and contact details, and the build costs nothing. If you'd like us to look after it, that's £50 a month. If you'd rather host it yourself, you don't pay us anything."
 ASK: "If you're happy with that, I send you a contract, you sign it, and your site's ready five to ten working days later. Would you be against me sending it over?" Here "no" means yes.
 AFTER YES, one question at a time: best email; whose name or company it should be in; whether we host it for £50 a month or they do it themselves.
-CLOSE: "Great, you'll have an email within the hour with the contract and an example site. The price, the timing and what's included are all in there, so take your time reading it. Would you mind if I rang in a couple of days, in case you've any questions?"
+CLOSE: "Great, you'll have an email within the hour with the contract and a sample version of your website. The price, the timing and what's included are all in the contract, so take your time reading it. Would you mind if I rang in a couple of days, in case you've any questions?"
 SOMEONE ELSE ANSWERS: "I wonder if you could help me. Who looks after the website and marketing side of things? When's a good time to catch them?"
 OBJECTIONS
 - Not interested: "That's fair, I did ring out of the blue. One quick question and I'll leave you be: have you got plenty of work on, or is a website just not a priority?"
 - What's the catch: "Good of you to ask. We're building up clients and examples, so we don't charge for the build. We earn from the £50 a month, if you choose it."
 - I'll bear it in mind (in Britain this usually means no): "No problem at all. Shall I leave it there, or is there something specific that puts you off?"
-- Email me something: "Of course. Within the hour I'll send an example site and the contract, so it's all in one place. Would you mind if I rang on Thursday to see what you thought?"
+- Email me something: "Of course. Within the hour I'll send a sample version of your website and the contract, so it's all in one place. Would you mind if I rang on Thursday to see what you thought?"
 - Already have a website: "Good stuff. If you could change one thing about it, what would it be?"
 - Facebook is enough: "Sounds like it's doing the job. What about people searching on Google who don't know you yet?"
 - Too small: "That's who we do this for. We put it together and you just check it. Shall I send the contract over, so you can see what's involved?"
 - Busy, not now, another time: signal not_now.
 - £50 is a lot: "I understand. Then host it yourself, the build is still free. Cost aside, would a site be useful to you?"
-- Want to see a site first: "Of course. Within the hour I'll send you an example, so you can judge the standard. The contract will be in the same email."
+- Want to see a site first: "Of course. Within the hour I'll send you a sample version of your own website, so you can judge the standard. The contract will be in the same email."
 - Calling from abroad: "Yes, we're a small team based in the EU. You can look us up at stratford.digital while we talk."
 - Don't call again: "Understood, I'll take you off our list now. Sorry to have bothered you."`,
     compass: `- go_ahead ("Go on", "Yes?", "What's it about?") -> blount: the floor is yours. Don't introduce yourself again or ask for time again: give the reason and ask the question. "We build websites for local businesses, and the build itself is free. So I was curious: when someone looks you up on Google, what do they find at the moment?" If the Business field has a fact, start with it.
@@ -228,8 +228,8 @@ OBJECTIONS
 - problem (they describe a problem themselves) -> braun: don't offer yet, ask what follows. "And what do you do when that happens?"
 - dont_know ("I don't know", "Not sure", "Never thought about it") -> belfort: don't ask again, tell them yourself. With a fact from Business: "Most people never look themselves up, to be fair. I did, and couldn't find a website. How do new customers tend to find you?" Without one: "Most people never look themselves up, to be fair. How do new customers tend to find you?"
 - wants_answer ("You tell me", "So what are you saying?", "And?") -> belfort: answer straight away in this line and move to the offer. "Put simply, I'd like to build you a site where people can see your services, photos and phone number. The build is free, looking after it is £50 a month, or you host it yourself. Shall I send the contract over for you to read?"
-- not_now (no time, busy, "Not right now", "It's not a priority", "Maybe later", "We've got enough work") -> belfort: don't lose the lead, offer to email a ready example within the hour. The program writes this line itself.
-- not_now again, after the example was offered -> none: "No problem. If you change your mind, ring me on this number. Thanks for your time."
+- not_now (no time, busy, "Not right now", "It's not a priority", "Maybe later", "We've got enough work") -> belfort: don't lose the lead, offer to email a sample version of their own website within the hour. The program writes this line itself.
+- not_now again, after the sample version was offered -> none: "No problem. If you change your mind, ring me on this number. Thanks for your time."
 - price (asks about price or timing) -> belfort: answer straight away, calmly. "The build is free. Looking after it is £50 a month, or you host it yourself."
 - hesitant (likes it but wavers, "I'll bear it in mind") -> belfort: find the doubt. "Does the idea itself appeal? Then what's holding you back, the terms or the fact you don't know us yet?"
 - burned (let down before) -> voss: name it and ask. "Sounds like you paid someone and were left on your own. What happened?"
@@ -270,7 +270,7 @@ SALES REP: There isn't one. We earn from the £50 a month if you choose it. If y
     // Fixed offers: the code adds them itself after two questions, so the price and the ask are never left out.
     example: {
       ok: "Разбирам. ", why: "Разбирам, само накратко: правим сайтове за фирми като Вашата и за изработката не взимаме пари. ",
-      ask: "Искате ли все пак до един час да Ви пратя готов пример, за да видите как би изглеждало при Вас? На кой имейл да го пратя?",
+      ask: "Искате ли все пак до един час да Ви пратя примерен вариант на Вашия сайт, за да видите как би изглеждал? На кой имейл да го пратя?",
       done: "Записах го. До един час го имате. Ако имате въпроси, звъннете ми на същия номер или ни пишете през poveche.digital. Приятен ден!"
     },
     offer: "Затова Ви звъня. Правим Ви сайт и за изработката не плащате нищо. Ако искате ние да го поддържаме, е 60 евро на месец. Ако не, си го поддържате сами. Да Ви пратя ли договора, да го погледнете?",
@@ -279,7 +279,7 @@ SALES REP: There isn't one. We earn from the £50 a month if you choose it. If y
 Основно предложение: изработката на сайта е БЕЗПЛАТНА (до 5 страници, за телефон и компютър, услуги, снимки, отзиви, форма за контакт, основно SEO).
 След изработката клиентът избира: поддържа го сам и не ни дължи нищо, ИЛИ ние го хостваме и поддържаме за 60 евро на месец (хостинг, сигурност, архиви, дребни промени, без обвързване). Сайтът и домейнът винаги са негови.
 Защо е безплатно: събираме клиенти и примери. Печелим от поддръжката, ако я избере.
-Процес: НЯМА срещи. До 1 час след обаждането пращаме един имейл с договора и примерен сайт, клиентът ги чете и подписва, сайтът е готов до 5–10 работни дни след подписването. След подписа ни трябват: лого, 5–10 снимки, услуги и цени, работно време, район. Обаждане за обратна връзка след около месец.
+Процес: НЯМА срещи. До 1 час след обаждането пращаме един имейл с договора и примерен вариант на сайта на клиента (демо с неговото име, услуги и данни от Google, по стандарта на poveche.digital; не е готовият сайт), клиентът ги чете и подписва, сайтът е готов до 5–10 работни дни след подписването. След подписа ни трябват: лого, 5–10 снимки, услуги и цени, работно време, район. Обаждане за обратна връзка след около месец.
 Платени услуги, само ако клиентът сам попита за тях или попита дали продаваме и друго: онлайн записване, AI асистент, SEO и Google профил, реклама в Google/Facebook, бизнес система, онлайн магазин. Цените са тези от poveche.digital; не измисляй цени.
 Честност: казвай „за изработката не плащате нищо“, никога „всичко е безплатно“, и винаги заедно с 60-те евро. Не обещавай резултати и първо място в Google. Не измисляй клиенти, числа и срокове.`,
     script: `ОТВАРЯНЕ, когато току-що са вдигнали: кой си, че не се познавате, и молба за минутка.
@@ -288,7 +288,7 @@ SALES REP: There isn't one. We earn from the £50 a month if you choose it. If y
 ОЩЕ ЕДИН ВЪПРОС, не повече: „Само Facebook ли?“, „И като не вдигнете, какво става, звънят ли пак?“
 ОФЕРТА: „Затова Ви звъня. Правим Ви сайт и за изработката не плащате нищо. Ако искате ние да го поддържаме, е 60 евро на месец. Ако не, си го поддържате сами. Да Ви пратя ли договора, да го погледнете?“
 СЛЕД „ДА“, по един въпрос наведнъж: „На кой имейл?“; „На кое име или фирма да го напиша?“; „Поддръжката ние ли да я поемем за 60 евро на месец, или Вие?“
-ЗАТВАРЯНЕ: „До един час ще имате имейл с договора и примерния сайт. Вътре пише всичко: цена, срок, какво правим. Прегледайте го на спокойствие, а аз ще Ви звънна до два дни, ако имате въпроси. Става ли?“
+ЗАТВАРЯНЕ: „До един час ще имате имейл с договора и примерен вариант на Вашия сайт. В договора пише всичко: цена, срок, какво правим. Прегледайте го на спокойствие, а аз ще Ви звънна до два дни, ако имате въпроси. Става ли?“
 СРОК, ако питат: „От 5 до 10 работни дни, след като подпишете.“
 ВДИГА СЛУЖИТЕЛ: „Искам да Ви помоля нещо. Кой при Вас се занимава със сайта и рекламата, и кога да го хвана?“
 ВЪЗРАЖЕНИЯ
@@ -297,11 +297,11 @@ SALES REP: There isn't one. We earn from the £50 a month if you choose it. If y
 - Къде е уловката: „Няма уловка. Изкарваме от поддръжката, ако решите да я ползвате. Ако не, сайтът си е Ваш и нищо не ни дължите.“
 - Имам си сайт: „Вие вече сте онлайн. Въпросът е дали сайтът Ви води клиенти, или просто си стои. С това можем да помогнем. Идват ли Ви нови хора от него?“
 - Facebook ми стига: „Щом върши работа, добре. Само че който не Ви знае, търси в Google, а там Ви няма.“ (само ако в Business пише, че няма сайт)
-- Пратете имейл: „До един час Ви пращам един сайт за пример и договора. На кой имейл?“
+- Пратете имейл: „До един час Ви пращам договора и примерен вариант на Вашия сайт. На кой имейл?“
 - Нямам време, не сега, друг път: сигнал not_now.
 - 60 евро са много: „Тогава вземете сайта и си го поддържайте сами, пак не плащате за изработката. Да Ви пратя ли договора?“
 - Ще си помисля: „Добре, помислете. Кажете ми само какво Ви притеснява: парите, самият сайт или че не ни познавате?“
-- Искам първо да видя сайт: „Нормално. До един час Ви пращам един пример заедно с договора. Ако Ви хареса, подписвате. На кой имейл?“
+- Искам първо да видя сайт: „Нормално. До един час Ви пращам примерен вариант на Вашия сайт заедно с договора. Ако Ви хареса, подписвате. На кой имейл?“
 - Откъде имате номера ми: „От профила Ви в Google. Ако не искате да Ви звъним, махам Ви веднага.“
 - Не ми звънете повече: „Добре, махам Ви от списъка. Извинете за безпокойството.“`,
     compass: `- go_ahead („Слушам“, „Кажете“, „За какво става въпрос?“) -> blount: казваш причината и един въпрос. Без ново представяне.
@@ -310,8 +310,8 @@ SALES REP: There isn't one. We earn from the £50 a month if you choose it. If y
 - satisfied („Всичко си имам“) -> braun: „Хубаво е така. А който не Ви познава, как стига до Вас?“
 - dont_know („Не знам“, „Не съм се замислял“) -> belfort: не питай пак същото, кажи го ти. С факт от Business: „Кой ли се търси сам. Аз погледнах и сайт не открих.“
 - wants_answer („Според теб?“, „Какво искаш да ми кажеш?“, „И?“) -> belfort: казваш веднага офертата.
-- not_now („Нямам време“, „Зает съм“, „Не сега“, „Не ми е на дневен ред“, „Друг път“, „Стигат ми“) -> belfort: не изпускай човека, предложи готов пример на имейл до един час. Програмата сама пише тази реплика.
-- not_now пак, след като примерът е предложен -> none: „Добре, няма да Ви убеждавам. Ако решите, звъннете ми на този номер или ни пишете през poveche.digital. Приятен ден!“
+- not_now („Нямам време“, „Зает съм“, „Не сега“, „Не ми е на дневен ред“, „Друг път“, „Стигат ми“) -> belfort: не изпускай човека, предложи примерен вариант на неговия сайт на имейл до един час. Програмата сама пише тази реплика.
+- not_now пак, след като примерният вариант е предложен -> none: „Добре, няма да Ви убеждавам. Ако решите, звъннете ми на този номер или ни пишете през poveche.digital. Приятен ден!“
 - one_word („Скъпо“, „Сложно“) -> voss: „Кое Ви се вижда скъпо?“
 - problem (сам се оплаква от нещо) -> voss: повтори го с негови думи и мини към офертата.
 - why_free („Защо е безплатно?“, „Защо го правите?“) -> belfort, кажи го цялото: „Днес хората първо търсят в телефона. Много добри фирми губят клиенти само защото не ги намират там. Искаме да им помогнем да влязат онлайн, без да плащат хиляди в началото. Ако после искате и поддръжка, от това печелим ние.“
@@ -417,8 +417,8 @@ const FREE = /безплатн|не (взимаме пари|плащате)|\bf
 // The suggested lines, not the speech-to-text of the rep: those have reliable question marks and numbers.
 const repLines = () => tips.length ? tips : turns.filter(t => t.who === "me").map(t => t.text);
 
-const EXAMPLE = /пратя готов пример|send you a ready example/i;
-// Who leads: "example" once a busy client was offered an example by email, "ask" while we still learn about the client, "offer" after two questions, "close" once the price is out.
+const EXAMPLE = /пратя примерен вариант|send you a sample version/i;
+// Who leads: "example" once a busy client was offered a demo by email, "ask" while we still learn about the client, "offer" after two questions, "close" once the price is out.
 function phase(){
   const mine = repLines(), from = mine.findIndex(t => FREE.test(t));
   if (EXAMPLE.test(mine.findLast(t => EXAMPLE.test(t) || /60\s*(€|евро)|£\s?50/i.test(t)) || "")) return "example";
@@ -430,13 +430,13 @@ function callState(){
   const asked = repLines().join(" ").match(/[^.!?…]+\?/g)?.map(q => q.trim()) || [];
   return (asked.length ? "\n\nAlready asked, never ask these again in any wording:\n- " + asked.join("\n- ") : "") + "\n\n" + {
     ask: "You may still ask one question about the client. If they already described their situation or asked what you want, make the offer now.",
-    example: `The client is busy and we offered a ready example by email. No offer, no contract, no questions about them. If they said the email, say exactly: "${brand().example.done}" If they agreed without saying it, ask only which email. If they asked something, answer it. If they refused again, say goodbye warmly.`,
+    example: `The client is busy and we offered to email a sample version of their own website. No offer, no contract, no questions about them. If they said the email, say exactly: "${brand().example.done}" If they agreed without saying it, ask only which email. If they asked something, answer it. If they refused again, say goodbye warmly.`,
     offer: "STOP ASKING. You take the lead now. In SAY write only one short sentence, max 15 words, that sums up what the client told you, with no question. The program adds the offer right after it. Only if the client refused, is angry or asked a direct question, answer that instead.",
     close: "The offer is out and you lead the call to its end. No more questions about their situation. Answer what they said in one or two sentences, then ask for the email or the next contract detail."
   }[phase()];
 }
 
-// A busy client gets one fixed line, so the lead is never lost: an example by email within the hour.
+// A busy client gets one fixed line, so the lead is never lost: a demo of their own site by email within the hour.
 function withExample(tip){
   if (tip.signal.toLowerCase() !== "not_now" || tips.some(t => EXAMPLE.test(t))) return tip;
   const e = brand().example, email = turns.some(t => t.who === "cl" && /@|кльомба|маймун|gmail|abv/i.test(t.text));
@@ -705,7 +705,7 @@ async function stop(){
 Данни за договора (имейл, име или фирма; напиши „липсва“, ако не е казано)
 Какво каза клиентът (проблеми, нужди, възражения)
 Следваща стъпка и дата
-Съобщение за изпращане (на езика на разговора, готово за копиране; ако клиентът е съгласен, съобщението придружава договора и примерния сайт и казва, че сайтът е готов 5–10 работни дни след подписването; ако е приел само да види пример, съобщението е кратко, с примера и как да се свърже с нас, без договор)
+Съобщение за изпращане (на езика на разговора, готово за копиране; ако клиентът е съгласен, съобщението придружава договора и примерния вариант на сайта му и казва, че сайтът е готов 5–10 работни дни след подписването; ако е приел само да види примерен вариант, съобщението е кратко, с примера и как да се свърже с нас, без договор)
 
 Ако клиентът е поискал да не му звъним, първият ред от отговора да е: НЕ ЗВЪНИ ПОВЕЧЕ`, 8000);
     $("summaryOut").textContent = txt;
