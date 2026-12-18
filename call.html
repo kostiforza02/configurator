@@ -182,6 +182,11 @@ Free: “We build it for free because we want you to see how we work. You only p
       fact: (n, noSite) => n && noSite ? `I saw you've got ${n} reviews but no website. ` : noSite ? "I saw you don't have a website. " : n ? `I saw you've got ${n} reviews. ` : ""
     },
     contract: "",
+    example: {
+      ok: "I understand. ", why: "I understand, so very briefly: we build websites for local businesses, and the build itself is free. ",
+      ask: "Can I still send you a ready example within the hour, so you can see how it might look for you? What's the best email for it?",
+      done: "Got it. You'll have it within the hour. If you've any questions, ring me on this same number or write to us at stratford.digital. Thanks for your time!"
+    },
     offer: "That's why I'm calling. We build you a site, and the build is free. If you'd like us to look after it, that's £50 a month. If not, you host it yourself. Shall I send the contract over for you to read?",
     offerNew: "That's why I'm calling. We build you a new site where someone who's never heard of you can see straight away what you offer and how to get in touch. The build is free. If you'd like us to look after it, that's £50 a month. If not, you host it yourself. Shall I send the contract over for you to read?",
     opener: "Hi, is that [Name]? It's {rep} from Stratford Digital. We haven't spoken before, so this is a cold call, I'm afraid. {seen}Could I take thirty seconds to explain, and then you can tell me if it's any use?",
@@ -209,7 +214,7 @@ OBJECTIONS
 - Already have a website: "Good stuff. If you could change one thing about it, what would it be?"
 - Facebook is enough: "Sounds like it's doing the job. What about people searching on Google who don't know you yet?"
 - Too small: "That's who we do this for. We put it together and you just check it. Shall I send the contract over, so you can see what's involved?"
-- Busy: "I'll let you get on. There are no meetings with this, just a contract to read when it suits you. Shall I send it, or ring back at a better time?"
+- Busy, not now, another time: signal not_now.
 - £50 is a lot: "I understand. Then host it yourself, the build is still free. Cost aside, would a site be useful to you?"
 - Want to see a site first: "Of course. Within the hour I'll send you an example, so you can judge the standard. The contract will be in the same email."
 - Calling from abroad: "Yes, we're a small team based in the EU. You can look us up at stratford.digital while we talk."
@@ -223,8 +228,8 @@ OBJECTIONS
 - problem (they describe a problem themselves) -> braun: don't offer yet, ask what follows. "And what do you do when that happens?"
 - dont_know ("I don't know", "Not sure", "Never thought about it") -> belfort: don't ask again, tell them yourself. With a fact from Business: "Most people never look themselves up, to be fair. I did, and couldn't find a website. How do new customers tend to find you?" Without one: "Most people never look themselves up, to be fair. How do new customers tend to find you?"
 - wants_answer ("You tell me", "So what are you saying?", "And?") -> belfort: answer straight away in this line and move to the offer. "Put simply, I'd like to build you a site where people can see your services, photos and phone number. The build is free, looking after it is £50 a month, or you host it yourself. Shall I send the contract over for you to read?"
-- not_now ("It's not a priority", "Not right now", "We've got enough work") -> braun: this is an answer, not a refusal. Accept it and ask something new. "That's fair, no rush then. Is it mostly word of mouth that brings people in?"
-- not_now a second time -> blount: shrink the ask. "No problem, I won't try to talk you into it. Shall I just email you one example site, so you've got it when the time comes?"
+- not_now (no time, busy, "Not right now", "It's not a priority", "Maybe later", "We've got enough work") -> belfort: don't lose the lead, offer to email a ready example within the hour. The program writes this line itself.
+- not_now again, after the example was offered -> none: "No problem. If you change your mind, ring me on this number. Thanks for your time."
 - price (asks about price or timing) -> belfort: answer straight away, calmly. "The build is free. Looking after it is £50 a month, or you host it yourself."
 - hesitant (likes it but wavers, "I'll bear it in mind") -> belfort: find the doubt. "Does the idea itself appeal? Then what's holding you back, the terms or the fact you don't know us yet?"
 - burned (let down before) -> voss: name it and ask. "Sounds like you paid someone and were left on your own. What happened?"
@@ -263,6 +268,11 @@ SALES REP: There isn't one. We earn from the £50 a month if you choose it. If y
     contract: "",
     opener: "Здравейте, [Име]? {rep} се казвам, звъня Ви от Poveche Digital. Не се познаваме. {seen}Имате ли една минутка да Ви кажа защо Ви търся?",
     // Fixed offers: the code adds them itself after two questions, so the price and the ask are never left out.
+    example: {
+      ok: "Разбирам. ", why: "Разбирам, само накратко: правим сайтове за фирми като Вашата и за изработката не взимаме пари. ",
+      ask: "Искате ли все пак до един час да Ви пратя готов пример, за да видите как би изглеждало при Вас? На кой имейл да го пратя?",
+      done: "Записах го. До един час го имате. Ако имате въпроси, звъннете ми на същия номер или ни пишете през poveche.digital. Приятен ден!"
+    },
     offer: "Затова Ви звъня. Правим Ви сайт и за изработката не плащате нищо. Ако искате ние да го поддържаме, е 60 евро на месец. Ако не, си го поддържате сами. Да Ви пратя ли договора, да го погледнете?",
     offerNew: "Затова Ви звъня. Правим Ви нов сайт, на който и човек, който чува за Вас за пръв път, веднага да види какво предлагате и как да се свърже с Вас. За изработката не плащате нищо. Ако искате ние да го поддържаме, е 60 евро на месец. Ако не, си го поддържате сами. Да Ви пратя ли договора, да го погледнете?",
     kb: `Компания: Повече Дигитъл (poveche.digital), българската версия на Stratford Digital.
@@ -288,7 +298,7 @@ SALES REP: There isn't one. We earn from the £50 a month if you choose it. If y
 - Имам си сайт: „Вие вече сте онлайн. Въпросът е дали сайтът Ви води клиенти, или просто си стои. С това можем да помогнем. Идват ли Ви нови хора от него?“
 - Facebook ми стига: „Щом върши работа, добре. Само че който не Ви знае, търси в Google, а там Ви няма.“ (само ако в Business пише, че няма сайт)
 - Пратете имейл: „До един час Ви пращам един сайт за пример и договора. На кой имейл?“
-- Нямам време: „Затова няма да Ви губя времето със срещи. До един час пращам договора и един сайт за пример, а Вие ги гледате, когато Ви е удобно. На кой имейл?“
+- Нямам време, не сега, друг път: сигнал not_now.
 - 60 евро са много: „Тогава вземете сайта и си го поддържайте сами, пак не плащате за изработката. Да Ви пратя ли договора?“
 - Ще си помисля: „Добре, помислете. Кажете ми само какво Ви притеснява: парите, самият сайт или че не ни познавате?“
 - Искам първо да видя сайт: „Нормално. До един час Ви пращам един пример заедно с договора. Ако Ви хареса, подписвате. На кой имейл?“
@@ -300,8 +310,8 @@ SALES REP: There isn't one. We earn from the £50 a month if you choose it. If y
 - satisfied („Всичко си имам“) -> braun: „Хубаво е така. А който не Ви познава, как стига до Вас?“
 - dont_know („Не знам“, „Не съм се замислял“) -> belfort: не питай пак същото, кажи го ти. С факт от Business: „Кой ли се търси сам. Аз погледнах и сайт не открих.“
 - wants_answer („Според теб?“, „Какво искаш да ми кажеш?“, „И?“) -> belfort: казваш веднага офертата.
-- not_now („Не ми е на дневен ред“, „Стигат ми“) -> braun: това е отговор, не е отказ. „Ясно, не е спешно. Повече с препоръки ли Ви идват хората?“
-- not_now втори път -> blount: „Добре, няма да Ви убеждавам. Да Ви пратя ли само един сайт за пример, да го имате?“
+- not_now („Нямам време“, „Зает съм“, „Не сега“, „Не ми е на дневен ред“, „Друг път“, „Стигат ми“) -> belfort: не изпускай човека, предложи готов пример на имейл до един час. Програмата сама пише тази реплика.
+- not_now пак, след като примерът е предложен -> none: „Добре, няма да Ви убеждавам. Ако решите, звъннете ми на този номер или ни пишете през poveche.digital. Приятен ден!“
 - one_word („Скъпо“, „Сложно“) -> voss: „Кое Ви се вижда скъпо?“
 - problem (сам се оплаква от нещо) -> voss: повтори го с негови думи и мини към офертата.
 - why_free („Защо е безплатно?“, „Защо го правите?“) -> belfort, кажи го цялото: „Днес хората първо търсят в телефона. Много добри фирми губят клиенти само защото не ги намират там. Искаме да им помогнем да влязат онлайн, без да плащат хиляди в началото. Ако после искате и поддръжка, от това печелим ние.“
@@ -407,9 +417,11 @@ const FREE = /безплатн|не (взимаме пари|плащате)|\bf
 // The suggested lines, not the speech-to-text of the rep: those have reliable question marks and numbers.
 const repLines = () => tips.length ? tips : turns.filter(t => t.who === "me").map(t => t.text);
 
-// Who leads: "ask" while we still learn about the client, "offer" after two questions, "close" once the price is out.
+const EXAMPLE = /пратя готов пример|send you a ready example/i;
+// Who leads: "example" once a busy client was offered an example by email, "ask" while we still learn about the client, "offer" after two questions, "close" once the price is out.
 function phase(){
   const mine = repLines(), from = mine.findIndex(t => FREE.test(t));
+  if (EXAMPLE.test(mine.findLast(t => EXAMPLE.test(t) || /60\s*(€|евро)|£\s?50/i.test(t)) || "")) return "example";
   if (/60\s*(€|евро)|£\s?50/i.test([...mine, ...turns.filter(t => t.who === "me").map(t => t.text)].join(" "))) return "close";
   return from >= 0 && (mine.slice(from).join(" ").match(/\?/g) || []).length >= 2 ? "offer" : "ask";
 }
@@ -418,13 +430,21 @@ function callState(){
   const asked = repLines().join(" ").match(/[^.!?…]+\?/g)?.map(q => q.trim()) || [];
   return (asked.length ? "\n\nAlready asked, never ask these again in any wording:\n- " + asked.join("\n- ") : "") + "\n\n" + {
     ask: "You may still ask one question about the client. If they already described their situation or asked what you want, make the offer now.",
+    example: `The client is busy and we offered a ready example by email. No offer, no contract, no questions about them. If they said the email, say exactly: "${brand().example.done}" If they agreed without saying it, ask only which email. If they asked something, answer it. If they refused again, say goodbye warmly.`,
     offer: "STOP ASKING. You take the lead now. In SAY write only one short sentence, max 15 words, that sums up what the client told you, with no question. The program adds the offer right after it. Only if the client refused, is angry or asked a direct question, answer that instead.",
     close: "The offer is out and you lead the call to its end. No more questions about their situation. Answer what they said in one or two sentences, then ask for the email or the next contract detail."
   }[phase()];
 }
 
+// A busy client gets one fixed line, so the lead is never lost: an example by email within the hour.
+function withExample(tip){
+  if (tip.signal.toLowerCase() !== "not_now" || tips.some(t => EXAMPLE.test(t))) return tip;
+  const e = brand().example, email = turns.some(t => t.who === "cl" && /@|кльомба|маймун|gmail|abv/i.test(t.text));
+  return email ? tip : { ...tip, stage: "close", method: "belfort", say: (FREE.test(repLines().join(" ")) ? e.ok : e.why) + e.ask };
+}
+
 // In the offer phase the code finishes the line: the model's summary without questions, then the fixed offer.
-const ANSWER_FIRST = ["tense", "reflex", "price", "why_free", "yes", "burned", "hesitant", "second_no", "stop"];
+const ANSWER_FIRST = ["tense", "reflex", "price", "why_free", "yes", "burned", "hesitant", "not_now", "second_no", "stop"];
 function withOffer(tip){
   if (!tip.say || ANSWER_FIRST.includes(tip.signal.toLowerCase())) return tip;
   const b = brand(), said = $("biz").value + " " + turns.filter(t => t.who === "cl").map(t => t.text).join(" ");
@@ -544,7 +564,7 @@ async function getTip(simpler = false){
   renderHistory(!simpler);
   try {
     const txt = await claudeStream(tipSystem(), ask, 1500, t => showTip(parseTip(t)));
-    const parsed = parseTip(txt), tip = offering ? withOffer(parsed) : parsed, last = turns.at(-1);
+    const parsed = parseTip(txt), tip = withExample(offering ? withOffer(parsed) : parsed), last = turns.at(-1);
     stale = last.who === "cl" && (last !== heard || last.text !== heardText); // the client said more meanwhile
     if (!stale) {
       showTip(tip);
@@ -685,7 +705,7 @@ async function stop(){
 Данни за договора (имейл, име или фирма; напиши „липсва“, ако не е казано)
 Какво каза клиентът (проблеми, нужди, възражения)
 Следваща стъпка и дата
-Съобщение за изпращане (на езика на разговора, готово за копиране; ако клиентът е съгласен, съобщението придружава договора и примерния сайт и казва, че сайтът е готов 5–10 работни дни след подписването)
+Съобщение за изпращане (на езика на разговора, готово за копиране; ако клиентът е съгласен, съобщението придружава договора и примерния сайт и казва, че сайтът е готов 5–10 работни дни след подписването; ако е приел само да види пример, съобщението е кратко, с примера и как да се свърже с нас, без договор)
 
 Ако клиентът е поискал да не му звъним, първият ред от отговора да е: НЕ ЗВЪНИ ПОВЕЧЕ`, 8000);
     $("summaryOut").textContent = txt;
