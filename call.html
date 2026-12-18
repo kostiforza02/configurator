@@ -295,10 +295,14 @@ function scheduleTip(){ clearTimeout(tipTimer); tipTimer = setTimeout(() => getT
 function claudeRequest(system, user, maxTokens, stream){
   const key = store.get("anKey");
   if (!key) throw new Error("Няма Anthropic ключ (Настройки).");
+  const model = store.get("model") || "claude-haiku-5-5";
+  const body = { model, max_tokens: maxTokens, stream, system, messages: [{ role: "user", content: user }] };
+  // Haiku 5.5 thinks by default and thinking uses up max_tokens. Live tips need speed, so it is off for them.
+  if (stream && model.startsWith("claude-haiku-5-5")) body.thinking = { type: "disabled" };
   return fetch("https://api.anthropic.com/v1/messages", {
     method: "POST",
     headers: { "x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json", "anthropic-dangerous-direct-browser-access": "true" },
-    body: JSON.stringify({ model: store.get("model","claude-haiku-5-5"), max_tokens: maxTokens, stream, system, messages: [{ role: "user", content: user }] })
+    body: JSON.stringify(body)
   });
 }
 
@@ -324,6 +328,7 @@ async function claudeStream(system, user, maxTokens, onText){
       if (!line.startsWith("data:")) continue;
       let ev; try { ev = JSON.parse(line.slice(5)); } catch { continue; }
       if (ev.type === "error") throw new Error("Claude грешка: " + (ev.error?.message || ""));
+      if (ev.type === "message_delta" && ev.delta?.stop_reason === "max_tokens") throw new Error("Подсказката беше прекъсната. Натисни „Подсказка сега“.");
       if (ev.type === "content_block_delta" && ev.delta?.text) { full += ev.delta.text; onText(full); }
     }
   }
@@ -379,7 +384,7 @@ async function getTip(simpler = false){
   else simpler = false;
   renderHistory(!simpler);
   try {
-    const txt = await claudeStream(tipSystem(), ask, 400, t => showTip(parseTip(t)));
+    const txt = await claudeStream(tipSystem(), ask, 1500, t => showTip(parseTip(t)));
     const tip = parseTip(txt);
     showTip(tip);
     if (tip.say) { if (simpler) tips[tips.length-1] = tip.say; else { tips.push(tip.say); moves.push(tip.method.toLowerCase()); } }
@@ -514,7 +519,7 @@ async function stop(){
 Следваща стъпка и дата
 Съобщение за изпращане (на езика на разговора, готово за копиране; ако клиентът е съгласен, съобщението придружава договора и казва, че сайтът е готов 5–10 работни дни след подписването)
 
-Ако клиентът е поискал да не му звъним, първият ред от отговора да е: НЕ ЗВЪНИ ПОВЕЧЕ`, 900);
+Ако клиентът е поискал да не му звъним, първият ред от отговора да е: НЕ ЗВЪНИ ПОВЕЧЕ`, 4000);
     $("summaryOut").textContent = txt;
   } catch (e) { $("summaryOut").textContent = e.message; }
 }
@@ -565,7 +570,7 @@ NONE`,
 `Outcome: ${{ yes:"client asked for the contract", later:"call back later", no:"refused", stop:"asked not to be called again" }[outcome]}
 Methods used: ${moves.join(", ") || "unknown"}
 Known lessons:\n${known.map((l, i) => `${i + 1}. ${l.text}`).join("\n") || "none"}
-Transcript:\n${convo(400)}`, 400);
+Transcript:\n${convo(400)}`, 3000);
     const found = txt.split("\n").map(l => l.match(/^\s*(NEW|SAME)\s*:\s*(.+)$/i)).filter(Boolean).slice(0, 2)
       .map(m => m[1].toUpperCase() === "SAME" ? known[parseInt(m[2], 10) - 1]?.text : clean(m[2])).filter(Boolean);
     box.innerHTML = found.length ? "" : "Резултатът е записан. Няма нов урок от този разговор.";
