@@ -36,7 +36,7 @@ main{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:14px;p
 .turn b{font-size:12px;display:block;color:var(--soft)}
 .turn.interim{opacity:.6;font-style:italic}
 #tip{background:var(--tip);border:2px solid var(--me);min-height:150px}
-#tipText{font-size:22px;font-weight:700;line-height:1.3}
+#tipText{font-size:30px;font-weight:700;line-height:1.3}
 .tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:99px;background:#24344a;margin:0 6px 6px 0}
 .tag.obj{background:#5a2a14;color:#ffd2b5}
 #history{flex:1;overflow:auto;font-size:14px}
@@ -82,7 +82,10 @@ dialog input,dialog select{width:100%}
 
   <section class="col">
     <div id="tip" class="card" aria-live="assertive">
-      <h2>Кажи сега</h2>
+      <div class="row" style="justify-content:space-between;margin-bottom:8px">
+        <h2 style="margin:0">Кажи сега</h2>
+        <button id="simplerBtn" disabled>По-просто</button>
+      </div>
       <div id="tags"></div>
       <div id="tipText">Натисни „Старт“. Избери таба с телефона (напр. JustCall) и отметни „Сподели аудиото на таба“.</div>
       <p id="tipWhy" class="status" style="margin:8px 0 0"></p>
@@ -130,7 +133,13 @@ const store = {
 /* ---------- Brand knowledge (from the sales scripts) ---------- */
 const BRANDS = {
   stratford: {
-    lang: "en-GB", out: "British English",
+    lang: "en-GB", out: "plain British English",
+    banned: "“Absolutely”, “I completely understand”, “Great question”",
+    tone: "Use plain British English with contractions and no jargon.",
+    examples: `Hosting: “A website has to live somewhere online, like a shop you rent. Hosting is the rent.”
+Maintenance: “We keep it running, keep it safe, and if you want a price or a photo changed, we do it for you.”
+Doing it yourself: “You take the site and pay a host of your choice. You owe us nothing.”
+Free: “We build it for free because we want you to see how we work. You only pay if you want us to look after it.”`,
     disclose: "Кажи в началото: “Just so you know, I use a tool that transcribes my calls so I can take notes.”",
     kb: `Company: Stratford Digital (stratford.digital), small team based in the EU, works with registered UK businesses (Ltd, LLP, PLC).
 Main offer: a completely FREE website (up to 5 pages, mobile-first, services, photos, reviews, contact form, basic SEO). No catch on the build.
@@ -141,7 +150,13 @@ Paid services later (offer only the one that fixes the problem they mention): on
 Rules: never promise rankings or results; be honest about the £50 option; if they say not interested, thank them and stop; if they want email, get the address and send details.`
   },
   poveche: {
-    lang: "bg", out: "Bulgarian (use the formal 'вие' unless the client uses 'ти')",
+    lang: "bg", out: "Bulgarian",
+    banned: "„Разбирам напълно“, „Чудесен въпрос“, „Абсолютно“",
+    tone: "Mirror the client's tone: if the client says „ти“, answer with „ти“; otherwise use „вие“.",
+    examples: `Хостинг: „Сайтът трябва да стои някъде в интернет, като магазин, който се наема. Хостингът е този наем.“
+Поддръжка: „Ние се грижим сайтът да работи, да е защитен и ако искате да смените цена или снимка, ние го правим.“
+Да го поддържаш сам: „Взимате си сайта и си плащате хостинга при когото искате. На нас не ни дължите нищо.“
+Безплатно: „Правим го без пари, защото искаме да ни видите как работим. Плащате само ако искате ние да се грижим за него.“`,
     disclose: "Кажи в началото: „Само да кажа, че ползвам програма, която записва бележки от разговора.“",
     kb: `Компания: Повече Дигитъл (poveche.digital), българската версия на Stratford Digital.
 Основно предложение: напълно БЕЗПЛАТЕН сайт (до 5 страници, за телефон и компютър, услуги, снимки, отзиви, форма за контакт, основно SEO). Няма уловка.
@@ -155,7 +170,7 @@ Rules: never promise rankings or results; be honest about the £50 option; if th
 
 /* ---------- State ---------- */
 let turns = [], interim = { me:"", cl:"" }, sockets = [], recorders = [], streams = [], keepAlive = null;
-let tipTimer = null, tipBusy = false, lastTipAt = 0, running = false, startedAt = null;
+let tips = [], tipTimer = null, tipBusy = false, running = false, startedAt = null;
 
 function brand(){ return BRANDS[$("brand").value]; }
 function setStatus(t, live=false){ $("statusText").textContent = t; $("live").classList.toggle("live", live); }
@@ -179,55 +194,114 @@ function addTurn(who, text){
 }
 
 /* ---------- Claude tips ---------- */
-function scheduleTip(){ clearTimeout(tipTimer); tipTimer = setTimeout(getTip, 700); }
+function scheduleTip(){ clearTimeout(tipTimer); tipTimer = setTimeout(() => getTip(), 700); }
 
-async function claude(system, user, maxTokens){
+function claudeRequest(system, user, maxTokens, stream){
   const key = store.get("anKey");
   if (!key) throw new Error("Няма Anthropic ключ (Настройки).");
-  const r = await fetch("https://api.anthropic.com/v1/messages", {
+  return fetch("https://api.anthropic.com/v1/messages", {
     method: "POST",
     headers: { "x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json", "anthropic-dangerous-direct-browser-access": "true" },
-    body: JSON.stringify({ model: store.get("model","claude-haiku-5-5"), max_tokens: maxTokens, system, messages: [{ role: "user", content: user }] })
+    body: JSON.stringify({ model: store.get("model","claude-haiku-5-5"), max_tokens: maxTokens, stream, system, messages: [{ role: "user", content: user }] })
   });
+}
+
+async function claude(system, user, maxTokens){
+  const r = await claudeRequest(system, user, maxTokens, false);
   if (!r.ok) throw new Error("Claude грешка " + r.status + ": " + (await r.text()).slice(0, 200));
   const j = await r.json();
   return (j.content || []).map(c => c.text || "").join("");
 }
 
+// Streaming: calls onText(fullTextSoFar) on every chunk, returns the full text.
+async function claudeStream(system, user, maxTokens, onText){
+  const r = await claudeRequest(system, user, maxTokens, true);
+  if (!r.ok) throw new Error("Claude грешка " + r.status + ": " + (await r.text()).slice(0, 200));
+  const reader = r.body.getReader(), dec = new TextDecoder();
+  let buf = "", full = "";
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    buf += dec.decode(value, { stream: true });
+    const lines = buf.split("\n"); buf = lines.pop();
+    for (const line of lines) {
+      if (!line.startsWith("data:")) continue;
+      let ev; try { ev = JSON.parse(line.slice(5)); } catch { continue; }
+      if (ev.type === "error") throw new Error("Claude грешка: " + (ev.error?.message || ""));
+      if (ev.type === "content_block_delta" && ev.delta?.text) { full += ev.delta.text; onText(full); }
+    }
+  }
+  return full;
+}
+
 function convo(n=14){ return turns.slice(-n).map(t => (t.who==="me"?"SALES REP: ":"CLIENT: ") + t.text).join("\n"); }
 
-async function getTip(){
-  if (tipBusy || !turns.length) return;
-  tipBusy = true; lastTipAt = Date.now();
-  $("tipWhy").textContent = "Мисля…";
+function tipSystem(){
   const b = brand();
-  const system = `You are a live sales coach whispering to a sales rep during a phone call. Be fast and concrete.
+  return `You are a live sales coach whispering to a sales rep during a phone call. The rep reads your line and says it out loud, so it must sound like a real person talking, never like an AI.
 Knowledge (use only this, never invent prices or promises):
 ${b.kb}
 Business being called: ${$("biz").value || "unknown"}.
-Return ONLY JSON: {"stage":"opening|discovery|offer|objection|close|other","objection":"short label or empty","say":"the exact next sentence(s) the rep should say, max 35 words, in ${b.out}","why":"max 12 words in Bulgarian explaining the move"}`;
-  try {
-    const txt = await claude(system, "Conversation so far (latest at the bottom):\n" + convo() + "\n\nWhat should the rep say next? Reply with the JSON only, on one line.", 700);
-    showTip(parseTip(txt));
-  } catch (e) { $("tipWhy").textContent = e.message; }
-  tipBusy = false;
+Rules:
+- Speak like a friendly local salesperson on the phone: short, simple, spoken sentences. Max 2 sentences, max 30 words.
+- Never start with filler such as ${b.banned}. No lists, no formal words, no technical words.
+- Answer the exact question the client just asked first. Then, only if it fits, add one short question to keep the conversation going.
+- If the client says they don't understand, explain with an everyday comparison, not technical words.
+- Don't repeat an explanation the rep already gave; if the client still doesn't understand, use a different, even simpler comparison.
+- ${b.tone}
+Examples of the style to follow:
+${b.examples}
+Reply in exactly these four lines, plain text, no JSON, no quotation marks around the lines:
+STAGE: one of opening|discovery|offer|objection|close|other
+OBJECTION: short label, or empty
+SAY: what the rep should say next, in ${b.out}
+WHY: max 10 words in Bulgarian explaining the move`;
 }
 
+async function getTip(simpler = false){
+  if (tipBusy || !turns.length) return;
+  tipBusy = true; $("simplerBtn").disabled = true;
+  $("tipWhy").textContent = "Мисля…";
+  const prev = tips[tips.length-1];
+  let ask = "Conversation so far (latest at the bottom):\n" + convo() + "\n\nWhat should the rep say next?";
+  if (simpler === true && prev) ask += `\n\nThe rep was about to say: "${prev}"\nGive the same answer again, but explained even more simply, with a different everyday comparison and shorter words.`;
+  else simpler = false;
+  renderHistory(!simpler);
+  try {
+    const txt = await claudeStream(tipSystem(), ask, 400, t => showTip(parseTip(t)));
+    const tip = parseTip(txt);
+    showTip(tip);
+    if (tip.say) { if (simpler) tips[tips.length-1] = tip.say; else tips.push(tip.say); }
+  } catch (e) { $("tipWhy").textContent = e.message; }
+  renderHistory();
+  tipBusy = false; $("simplerBtn").disabled = !tips.length;
+}
+
+// Parses the STAGE/OBJECTION/SAY/WHY lines; works on partial text while streaming.
 function parseTip(txt){
-  const m = txt.match(/\{[\s\S]*\}/);
-  try { return JSON.parse(m ? m[0] : txt); } catch {}
-  const field = k => { const r = txt.match(new RegExp('"' + k + '"\\s*:\\s*"((?:[^"\\\\]|\\\\.)*)')); return r ? r[1].replace(/\\"/g, '"').replace(/\\n/g, " ") : ""; };
-  const say = field("say") || txt.replace(/[{}"]/g, "").trim();
-  return { stage: field("stage"), objection: field("objection"), say, why: field("why") };
+  const tip = { stage:"", objection:"", say:"", why:"" };
+  let cur = "";
+  for (const line of txt.split("\n")) {
+    const m = line.match(/^\s*(STAGE|OBJECTION|SAY|WHY)\s*:\s*(.*)$/i);
+    if (m) { cur = m[1].toLowerCase(); tip[cur] = m[2].trim(); }
+    else if (cur === "say" && line.trim()) tip.say += " " + line.trim();
+  }
+  if (!cur && txt.trim() && !/^\s*[A-Z]{1,9}:?$/.test(txt.trim())) tip.say = txt.trim();
+  return tip;
 }
 
 const STAGE = { opening:"Начало", discovery:"Въпроси", offer:"Предложение", objection:"Възражение", close:"Затваряне", other:"Друго" };
 function showTip(j){
-  const prev = $("tipText").textContent;
-  if (prev && !prev.startsWith("Натисни")) $("history").insertAdjacentHTML("afterbegin", `<div>${esc(prev)}</div>`);
-  $("tags").innerHTML = `<span class="tag">${esc(STAGE[j.stage] || j.stage || "")}</span>` + (j.objection ? `<span class="tag obj">${esc(j.objection)}</span>` : "");
-  $("tipText").textContent = j.say || "";
-  $("tipWhy").textContent = j.why || "";
+  const stage = j.stage.toLowerCase();
+  $("tags").innerHTML = `<span class="tag">${esc(STAGE[stage] || j.stage)}</span>` + (j.objection ? `<span class="tag obj">${esc(j.objection)}</span>` : "");
+  if (j.say) $("tipText").textContent = j.say;
+  $("tipWhy").textContent = j.why;
+}
+
+// Shows the previous tips (max 5). While a new tip is loading, the newest finished tip is shown here too.
+function renderHistory(includeLatest = false){
+  const list = (includeLatest ? tips : tips.slice(0, -1)).slice(-5).reverse();
+  $("history").innerHTML = list.map(t => `<div>${esc(t)}</div>`).join("");
 }
 
 /* ---------- Deepgram streaming ---------- */
@@ -261,7 +335,7 @@ function openStream(stream, who){
 async function start(){
   if (!store.get("dgKey") || !store.get("anKey")) { $("settings").showModal(); return; }
   if (!window.MediaRecorder) { alertBox("Този браузър не поддържа запис. Ползвай Chrome."); return; }
-  turns = []; interim = { me:"", cl:"" }; render(); $("history").innerHTML = "";
+  turns = []; tips = []; interim = { me:"", cl:"" }; render(); renderHistory(); $("simplerBtn").disabled = true;
   $("startBtn").disabled = true;
   try {
     setStatus("Разреши микрофона…");
@@ -330,6 +404,7 @@ async function stop(){
 $("startBtn").addEventListener("click", start);
 $("stopBtn").addEventListener("click", stop);
 $("askBtn").addEventListener("click", () => { const v = $("manual").value; if (v) { addTurn("cl", v); $("manual").value = ""; } else getTip(); });
+$("simplerBtn").addEventListener("click", () => getTip(true));
 $("manual").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); $("askBtn").click(); } });
 $("setBtn").addEventListener("click", () => $("settings").showModal());
 $("saveSet").addEventListener("click", () => { ["dgKey","anKey","model","dgEn","dgBg"].forEach(k => store.set(k, $(k).value.trim())); $("settings").close(); });
