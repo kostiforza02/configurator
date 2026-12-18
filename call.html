@@ -207,11 +207,18 @@ ${b.kb}
 Business being called: ${$("biz").value || "unknown"}.
 Return ONLY JSON: {"stage":"opening|discovery|offer|objection|close|other","objection":"short label or empty","say":"the exact next sentence(s) the rep should say, max 35 words, in ${b.out}","why":"max 12 words in Bulgarian explaining the move"}`;
   try {
-    const txt = await claude(system, "Conversation so far (latest at the bottom):\n" + convo() + "\n\nWhat should the rep say next?", 300);
-    const m = txt.match(/\{[\s\S]*\}/); const j = JSON.parse(m ? m[0] : txt);
-    showTip(j);
+    const txt = await claude(system, "Conversation so far (latest at the bottom):\n" + convo() + "\n\nWhat should the rep say next? Reply with the JSON only, on one line.", 700);
+    showTip(parseTip(txt));
   } catch (e) { $("tipWhy").textContent = e.message; }
   tipBusy = false;
+}
+
+function parseTip(txt){
+  const m = txt.match(/\{[\s\S]*\}/);
+  try { return JSON.parse(m ? m[0] : txt); } catch {}
+  const field = k => { const r = txt.match(new RegExp('"' + k + '"\\s*:\\s*"((?:[^"\\\\]|\\\\.)*)')); return r ? r[1].replace(/\\"/g, '"').replace(/\\n/g, " ") : ""; };
+  const say = field("say") || txt.replace(/[{}"]/g, "").trim();
+  return { stage: field("stage"), objection: field("objection"), say, why: field("why") };
 }
 
 const STAGE = { opening:"Начало", discovery:"Въпроси", offer:"Предложение", objection:"Възражение", close:"Затваряне", other:"Друго" };
