@@ -166,6 +166,16 @@ Maintenance: “We keep it running, keep it safe, and if you want a price or a p
 Doing it yourself: “You take the site and pay a host of your choice. You owe us nothing.”
 Free: “We build it for free because we want you to see how we work. You only pay if you want us to look after it.”`,
     disclose: "Кажи в началото: “Just so you know, I use a tool that transcribes my calls so I can take notes.”",
+    rep: "Konstantin",
+    start: {
+      allow: "hi hello yes yeah yep ok okay sure go on ahead fire away what what's whats is it this about do you want i'm im listening speaking me said how many times can have a minute seconds then well please that's fine right regarding",
+      go: /\b(yes|yeah|yep|ok|okay|sure|go on|go ahead|fire away|listening|what)\b/i,
+      topic: /\bwhat\b|\babout\b|regarding/i,
+      rush: /how many times|i said/i,
+      intro: "It's Konstantin from Stratford Digital. ", sorry: "Fair enough, straight to it. ",
+      reason: "We build websites for local businesses, and the build itself is free. When someone looks you up on Google, what do they find at the moment?",
+      fact: (n, noSite) => n && noSite ? `I saw you've got ${n} reviews but no website. ` : noSite ? "I saw you don't have a website. " : n ? `I saw you've got ${n} reviews. ` : ""
+    },
     contract: "",
     opener: "Hi, is that [Name]? It's Konstantin from Stratford Digital. We haven't spoken before, so this is a cold call, I'm afraid. I was looking at your business on Google and noticed something. Could I take thirty seconds to explain, and then you can tell me if it's any use?",
     kb: `Company: Stratford Digital (stratford.digital), small team based in the EU, works with registered UK businesses (Ltd, LLP, PLC).
@@ -197,11 +207,15 @@ OBJECTIONS
 - Want to see a site first: "Of course. I'll send you one we've already built, so you can judge the standard. The contract will be in the same email."
 - Calling from abroad: "Yes, we're a small team based in the EU. You can look us up at stratford.digital while we talk."
 - Don't call again: "Understood, I'll take you off our list now. Sorry to have bothered you."`,
-    compass: `- tense (irritated, "Who is this?") -> voss: slow down, name the feeling, go quiet. "Sounds like I've caught you at a busy moment."
+    compass: `- go_ahead ("Go on", "Yes?", "What's it about?") -> blount: the floor is yours. Don't introduce yourself again or ask for time again: give the reason and ask the question. "We build websites for local businesses, and the build itself is free. So I was curious: when someone looks you up on Google, what do they find at the moment?" If the Business field has a fact, start with it.
+- go_ahead but irritated ("I said go on") -> voss: own it in a few words, then straight to the point. "Fair enough, straight to it. We build websites for local businesses, and the build is free. When someone looks you up on Google, what do they find at the moment?"
+- tense (irritated, "Who is this?") -> voss: slow down, name the feeling, go quiet. "Sounds like I've caught you at a busy moment."
 - reflex ("Not interested" right at the start) -> blount: agree, surprise them, one question. "That's fair, you weren't expecting a call. One quick question and I'll leave you be: have you got plenty of work on, or is a website just not a priority?"
 - satisfied (calm, "We're fine as we are") -> braun: agree, ask with curiosity. "Sounds like it's working. How do people who don't know you yet tend to find you?"
 - one_word ("Expensive", "Complicated") -> voss: repeat it as a question and wait. "Complicated?"
 - problem (they describe a problem themselves) -> braun: don't offer yet, ask what follows. "And what do you do when that happens?"
+- not_now ("It's not a priority", "Not right now", "We've got enough work") -> braun: this is an answer, not a refusal. Accept it and ask how things stand today. "That's fair, no rush then. If someone hears about you and looks you up, what do they find at the moment?"
+- not_now a second time -> blount: shrink the ask. "No problem, I won't try to talk you into it. Shall I just email you one example site, so you've got it when the time comes?"
 - price (asks about price or timing) -> belfort: answer straight away, calmly. "The build is free. Looking after it is £50 a month, or you host it yourself."
 - hesitant (likes it but wavers, "I'll bear it in mind") -> belfort: find the doubt. "Does the idea itself appeal? Then what's holding you back, the terms or the fact you don't know us yet?"
 - burned (let down before) -> voss: name it and ask. "Sounds like you paid someone and were left on your own. What happened?"
@@ -219,6 +233,16 @@ Summary from voss before the offer: "So most of your work comes through word of 
 Да го поддържаш сам: „Взимате си сайта и си плащате хостинга при когото искате. На нас не ни дължите нищо.“
 Безплатно: „Правим го без пари, защото искаме да видите как работим. Плащате само ако искате ние да се грижим за него.“`,
     disclose: "Кажи в началото: „Само да кажа, че ползвам програма, която записва бележки от разговора.“",
+    rep: "Константин",
+    start: {
+      allow: "ало alo здравейте здрасти добър ден да ами добре слушам слушаме слушам ви те кажете кажи кажа казвай казвайте казвам казах може разбира се ок окей давай давайте айде хайде аз съм за какво става въпрос дума е по какъв повод искате предлагате има колко пъти ти ми нали вече моля имате половин минута заповядайте",
+      go: /(^|[^а-я])(да|добре|слушам|слушаме|кажете|кажи|казвай|казвайте|може|ок|окей|давай|давайте|айде|хайде|заповядайте|какво|повод)(?![а-я])/i,
+      topic: /какво|повод/i,
+      rush: /колко пъти|казах|казвам/i,
+      intro: "Константин съм, от Poveche Digital. ", sorry: "Прав сте, по същество. ",
+      reason: "Правим сайтове на местни бизнеси и изработката е безплатна. Когато някой Ви потърси в Google, какво намира в момента?",
+      fact: (n, noSite) => n && noSite ? `Видях, че имате ${n} отзива, а нямате сайт. ` : noSite ? "Видях, че нямате сайт. " : n ? `Видях, че имате ${n} отзива. ` : ""
+    },
     contract: "",
     opener: "Здравейте, [Име]? Казвам се Константин, от Poveche Digital. Не се познаваме, звъня Ви за първи път. Разгледах профила Ви в Google и затова се обаждам. Може ли половин минута да Ви кажа защо, пък Вие решавате дали има смисъл?",
     kb: `Компания: Повече Дигитъл (poveche.digital), българската версия на Stratford Digital.
@@ -249,11 +273,15 @@ Summary from voss before the offer: "So most of your work comes through word of 
 - Искам първо да видя сайт: „Разбира се. Пращам Ви сайт, който вече сме правили, за да видите нивото. Договорът ще е в същия имейл.“
 - Откъде имате номера ми: „От профила Ви в Google. Ако не искате да Ви търсим, махам Ви от списъка още сега.“
 - Не ми звънете повече: „Разбрах, махам Ви. Извинете за безпокойството, хубав ден.“`,
-    compass: `- tense (раздразнен, „Кой сте Вие?“) -> voss: забави, назови чувството, замълчи. „Звучи, сякаш Ви хващам в натоварен момент.“
+    compass: `- go_ahead („Слушам“, „Кажете“, „Да“, „За какво става въпрос?“) -> blount: думата е твоя. Без ново представяне и без ново искане на време: кажи причината и задай въпроса. „Правим сайтове на местни бизнеси и изработката е безплатна. Затова ми е любопитно: когато някой Ви потърси в Google, какво намира в момента?“ Ако в полето Business има факт, започни с него.
+- go_ahead с раздразнение („Колко пъти да кажа слушам“) -> voss: признай с две думи и веднага по същество. „Прав сте, по същество. Правим сайтове на местни бизнеси, изработката е безплатна. Когато някой Ви потърси в Google, какво намира в момента?“
+- tense (раздразнен, „Кой сте Вие?“) -> voss: забави, назови чувството, замълчи. „Звучи, сякаш Ви хващам в натоварен момент.“
 - reflex („Не ме интересува“ в самото начало) -> blount: съгласи се, изненадай, един въпрос. „Разбираемо, не сте чакали да звънна. Един въпрос и Ви оставям: клиентите Ви стигат или сайтът просто не е на дневен ред?“
 - satisfied (спокоен, „Всичко си имам“) -> braun: съгласи се, питай с любопитство. „Явно работи. А хората, които не Ви познават, как стигат до Вас?“
 - one_word (една дума: „Скъпо“, „Сложно“) -> voss: повтори я като въпрос и чакай. „Сложно?“
 - problem (сам разказва за проблем) -> braun: не предлагай още, питай нататък. „И какво правите тогава?“
+- not_now („Не ми е на дневен ред“, „В момента не“, „Стигат ми“) -> braun: това е отговор, не е отказ. Приеми го и питай за сегашното положение. „Ясно, значи не бърза. А ако някой чуе за Вас и Ви потърси в Google, какво намира в момента?“
+- not_now втори път -> blount: намали молбата. „Добре, няма да Ви убеждавам. Да Ви пратя ли само един примерен сайт по имейл, да го имате, когато дойде моментът?“
 - price (пита за цена или срок) -> belfort: отговори веднага и спокойно. „Изработката е 0 евро. Поддръжката е 60 евро на месец или си я поемате сами.“
 - hesitant (харесва му, но се колебае) -> belfort: намери съмнението. „Самата идея допада ли Ви? Тогава какво Ви спира: условията или това, че не ни познавате?“
 - burned (вече е лъган) -> voss: назови го и питай. „Звучи, сякаш сте дали пари и сте останали сам. Какво се случи?“
@@ -352,9 +380,16 @@ Business being called: ${$("biz").value || "unknown"}.
 Rules:
 - Speak like a friendly local salesperson on the phone: short, simple, spoken sentences. Max 2 sentences, max 30 words. Only for OFFER, ASK and CLOSE: up to 4 sentences, 55 words.
 - One step at a time. Never jump to the offer before the client has answered at least one question, unless they ask about price.
+- The rep's name is ${b.rep}. Never use another name and never write a placeholder such as [име] or [Name].
+- Introduce the rep once per call. If an earlier SALES REP line already did it, never do it again. If the client asks what the call is about before that, give the name and company in half a sentence and go straight to the reason.
+- Never repeat a line or a request the rep has already made. Every line must move the call one step forward.
+- go_ahead lines may have up to 3 sentences, 40 words.
 - Goal: a verbal yes and an email address for the contract. Never offer a meeting, video call or demo.
 - First "no" or brush-off: agree calmly, then one hook question from the objections list. Second "no": thank them and end the call warmly. If they ask not to be called again: confirm removal, apologise and stop, with no hook.
-- A question, a worry or a hesitation is not a "no". Count only clear refusals.
+- Count refusals carefully. These are NOT a "no": a question, a worry, a hesitation, "no time", "not now", "not a priority", and any answer to a question the rep has just asked, even a negative one.
+- A clear "no" refuses the call or the offer itself: "I don't want it", "Not interested", "No, thank you". Only the second clear "no" ends the call. A request not to be called again ends it at once.
+- Before choosing second_no, check the last SALES REP line. If it offered a choice and the client picked one option, the conversation is still open.
+- When you end the call, use the second_no or stop line exactly as written.
 - voss and one_word lines may be very short. Do not add an offer to them; the silence does the work.
 - SAY is one single line with only the words the rep says out loud, in ${b.out} only. No drafts, corrections, notes or square brackets, and no words from any other language.
 - METHOD none is only for second_no and stop. At the start of the call (the client has just answered), use the OPENING step.
@@ -370,14 +405,44 @@ ${b.examples}
 Reply in exactly these six lines, plain text, no JSON, no quotation marks around the lines:
 STAGE: one of opening|discovery|offer|objection|close|other
 OBJECTION: short label, or empty
-SIGNAL: one of tense|reflex|satisfied|one_word|problem|price|hesitant|burned|yes|second_no|stop|neutral
+SIGNAL: one of go_ahead|tense|reflex|satisfied|not_now|one_word|problem|price|hesitant|burned|yes|second_no|stop|neutral
 METHOD: one of voss|blount|braun|belfort|none
 SAY: what the rep should say next, in ${b.out}
 WHY: max 10 words in Bulgarian explaining the move`;
 }
 
+// The first steps never go to Claude: greeting -> opening line, "go ahead" -> reason and question.
+// Returns null when the client says anything else, so Claude answers it.
+let readyTurn = null;
+function readyTip(){
+  const b = brand(), s = b.start, last = turns.at(-1);
+  if (last.who !== "cl") return null;
+  const words = last.text.toLowerCase().replace(/’/g, "'").replace(/[^\p{L}' ]/gu, " ").split(/\s+/).filter(Boolean);
+  const allowed = new Set(s.allow.split(" "));
+  if (!words.length || words.length > 12 || !words.every(w => allowed.has(w))) return null;
+  if (/колко|how many/i.test(last.text) && !s.rush.test(last.text)) return null;
+  if (readyTurn === last) return { keep: true }; // same turn, the rep has not spoken yet
+  const said = [...turns.filter(t => t.who === "me").map(t => t.text), ...tips].join(" ");
+  if (/безплатн|\bfree\b/i.test(said)) return null;
+  const introduced = said.split(/\s+/).length >= 8;
+  if (!introduced && !s.topic.test(last.text))
+    return { stage: "opening", method: "voss", say: b.opener.replace(", [Име]?", "!").replace("Hi, is that [Name]? ", "Hi there. "), why: "Представи се и поискай половин минута." };
+  if (!s.go.test(last.text)) return null;
+  const biz = $("biz").value, n = +(biz.match(/(\d+)\s*(отзив|review)/i)?.[1] || 0);
+  return { stage: "discovery", method: "blount", why: "Даде ти думата: причината и въпросът.",
+    say: (s.rush.test(last.text) ? s.sorry : "") + (introduced ? "" : s.intro) + s.fact(n > 1 ? n : 0, /няма\s+сайт|no\s+(web)?site/i.test(biz)) + s.reason };
+}
+
 async function getTip(simpler = false){
   if (tipBusy || !turns.length) return;
+  const ready = simpler === true ? null : readyTip();
+  if (ready?.keep) return;
+  if (ready) {
+    readyTurn = turns.at(-1);
+    tips.push(ready.say); moves.push(ready.method);
+    showTip({ objection: "", ...ready }); renderHistory(); $("simplerBtn").disabled = false;
+    return;
+  }
   tipBusy = true; $("simplerBtn").disabled = true;
   $("tipWhy").textContent = "Мисля…";
   const prev = tips[tips.length-1];
@@ -616,7 +681,7 @@ async function importLessons(file){
 /* ---------- Events ---------- */
 $("startBtn").addEventListener("click", start);
 $("stopBtn").addEventListener("click", stop);
-$("askBtn").addEventListener("click", () => { const v = $("manual").value; if (v) { addTurn("cl", v); $("manual").value = ""; } else getTip(); });
+$("askBtn").addEventListener("click", () => { const v = $("manual").value; if (v) { if (!running && tips.length && turns.at(-1)?.who === "cl") addTurn("me", tips.at(-1)); addTurn("cl", v); $("manual").value = ""; } else getTip(); });
 $("simplerBtn").addEventListener("click", () => getTip(true));
 $("manual").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); $("askBtn").click(); } });
 $("setBtn").addEventListener("click", () => $("settings").showModal());
